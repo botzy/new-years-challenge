@@ -1,10 +1,46 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RF4 - New Year's Challenge</title>
-<style>:root{--wire:#6b2a2d;--frame:#fff4f4;--bulb-a:#e5372f;--bulb-b:#f2b922;--bulb-c:#26a65b;--bulb-d:#2f86d6;}
-body{margin:0;min-height:100vh;box-sizing:border-box;padding:140px 40px 40px;color:#2b1b1d;font-family:Georgia,serif;text-align:center;background:linear-gradient(180deg,#fff,#fff3f3)}
-h1{color:#a01922;letter-spacing:.05em}a{color:#c0262d}
-/* Christmas lights frame: top, bottom, left, right */
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF4 — New Year's Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var q=new URLSearchParams(location.search).get('theme'),t=(q==='dark'||q==='light')?q:localStorage.getItem('rf4_nyc_theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<style>
+  :root, [data-theme="light"] {
+    --bg:#fffafa; --bg2:#ffffff; --bg3:#fbe9e9;
+    --gold:#c0262d; --gold-l:#a01922; --gold-d:#c7646a; --acc-rgb:192,38,45;
+    --text:#2b1b1d; --text2:#6a4a4d; --text3:#9a7f82;
+    --border:rgba(192,38,45,.16); --border2:rgba(192,38,45,.38);
+    --n-bg:rgba(35,110,180,.10); --n-bd:rgba(35,110,180,.45); --n-tx:#1d5f9c;
+    --e-bg:rgba(192,38,45,.10); --e-bd:rgba(192,38,45,.5); --e-tx:#b01e26;
+    --g-bg:rgba(30,150,90,.13); --g-bd:rgba(30,150,90,.5); --g-tx:#17784a;
+    --page:radial-gradient(ellipse 70% 40% at 12% 0%,rgba(192,38,45,.08),transparent 60%),radial-gradient(ellipse 60% 40% at 92% 100%,rgba(192,38,45,.07),transparent 60%),linear-gradient(180deg,#ffffff,#fff3f3) ;
+    --hdr:linear-gradient(180deg,#ffffff,#fdeeee); --wrap:rgba(255,255,255,.94);
+    --shadow:rgba(120,30,35,.25); --hov:rgba(0,0,0,.04); --warn:#b3640f; --bad:#b01e26;
+    --snow:#cfe3f5; --snow-edge:rgba(110,150,195,.75); --wire:#6b2a2d; --frame:#fff4f4; --bulb-a:#e5372f; --bulb-b:#f2b922; --bulb-c:#26a65b; --bulb-d:#2f86d6;
+  }
+  [data-theme="dark"] {
+    --bg:#040706; --bg2:#09110d; --bg3:#102018;
+    --gold:#4fd98a; --gold-l:#a6f2c6; --gold-d:#2e8a58; --acc-rgb:79,217,138;
+    --text:#e6efe9; --text2:#95aaa0; --text3:#5f7469;
+    --border:rgba(79,217,138,.16); --border2:rgba(79,217,138,.36);
+    --n-bg:rgba(74,143,199,.15); --n-bd:rgba(74,143,199,.5); --n-tx:#8bbfe8;
+    --e-bg:rgba(226,72,62,.16); --e-bd:rgba(226,72,62,.55); --e-tx:#f0968c;
+    --g-bg:rgba(79,217,138,.14); --g-bd:rgba(79,217,138,.5); --g-tx:#6fe0a3;
+    --page:radial-gradient(ellipse 70% 40% at 12% 0%,rgba(30,120,70,.22),transparent 60%),radial-gradient(ellipse 60% 40% at 92% 100%,rgba(194,50,45,.12),transparent 60%),linear-gradient(180deg,#07100b,#020503);
+    --hdr:linear-gradient(180deg,rgba(2,6,4,.96),rgba(9,17,13,.96)); --wrap:rgba(3,8,5,.88);
+    --shadow:rgba(0,0,0,.7); --hov:rgba(255,255,255,.05); --warn:#e0a14a; --bad:#e07070;
+    --snow:#ffffff; --snow-edge:rgba(255,255,255,.0); --wire:#1c4a31; --frame:#030907; --bulb-a:#ff4a3d; --bulb-b:#ffd34d; --bulb-c:#3fe07a; --bulb-d:#55a8f0;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--page) fixed; color:var(--text); font-family:'Barlow',sans-serif; font-size:14px; min-height:100vh; position:relative; padding:40px; transition:background .3s,color .3s; }
+  #snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:150; }
+  header, .filters, main, footer, #check { position:relative; z-index:1; }
+  .filters { z-index:100; }
+  .table-wrap { background:var(--wrap); }
+  /* Christmas lights frame: top, bottom, left, right */
   .lt { position:fixed; z-index:200; pointer-events:none; overflow:hidden; background-color:var(--frame); }
   .lt::before, .lt::after { content:''; position:absolute; inset:0; animation:twinkle 2.2s ease-in-out infinite; }
   .lt::after { animation-delay:1.1s; }
@@ -24,9 +60,574 @@ h1{color:#a01922;letter-spacing:.05em}a{color:#c0262d}
   .lt-r::after { background-image:radial-gradient(circle 17px at 15px 66px,color-mix(in srgb,var(--bulb-b) 42%,transparent),transparent),radial-gradient(circle 3px at 12px 63px,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle 8px at 15px 66px,var(--bulb-b) 0 7px,transparent 8px),radial-gradient(ellipse 4px 5px at 29px 66px,var(--wire) 0 85%,transparent 100%),radial-gradient(circle 17px at 15px 154px,color-mix(in srgb,var(--bulb-d) 42%,transparent),transparent),radial-gradient(circle 3px at 12px 151px,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle 8px at 15px 154px,var(--bulb-d) 0 7px,transparent 8px),radial-gradient(ellipse 4px 5px at 29px 154px,var(--wire) 0 85%,transparent 100%); background-size:40px 176px,40px 176px,40px 176px,40px 176px,40px 176px,40px 176px,40px 176px,40px 176px; background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y; }
   @keyframes twinkle { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   @media (prefers-reduced-motion:reduce) { .lt::before, .lt::after { animation:none; } }
-</style></head>
+  .theme { display:flex; gap:4px; }
+  .theme button { font:600 12px 'Barlow Condensed',sans-serif; letter-spacing:.08em; padding:4px 10px; border-radius:4px; border:1px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; }
+  .theme button:hover { border-color:var(--border2); color:var(--text); }
+  .theme button.on { background:rgba(var(--acc-rgb),.14); border-color:var(--gold-d); color:var(--gold-l); }
+  .ctrls { display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
+
+  header { background:var(--hdr); border-bottom:1px solid var(--border2); padding:22px 32px 18px; }
+  .inner { max-width:1200px; margin:0 auto; }
+  .header-top { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  h1::before { content:'🎄 '; } h1 { font-family:'Cinzel',serif;  font-size:27px; font-weight:700; color:var(--gold-l); letter-spacing:.05em; line-height:1.15; }
+  h1 small { display:block; font:400 12px 'Barlow Condensed',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--text2); margin-bottom:4px; }
+  h1 em { font-style:normal; color:var(--gold); font-size:.8em; margin-left:6px; }
+  .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .lang { display:flex; gap:4px; }
+  .lang button { font:600 12px 'Barlow Condensed',sans-serif; letter-spacing:.1em; padding:4px 11px; border-radius:4px; border:1px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; }
+  .lang button:hover { border-color:var(--border2); color:var(--text); }
+  .lang button.on { background:rgba(var(--acc-rgb),.14); border-color:var(--gold-d); color:var(--gold-l); }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; }
+  .stat { text-align:center; background:rgba(var(--acc-rgb),.07); border:1px solid var(--border); border-radius:8px; padding:7px 14px; min-width:84px; }
+  .stat-val { font-family:'Cinzel',serif; font-size:19px; color:var(--gold); line-height:1.1; }
+  .stat-lbl { font-size:10px; color:var(--text2); letter-spacing:.12em; text-transform:uppercase; margin-top:3px; }
+  .years { margin-top:12px; font:500 12px 'Barlow Condensed',sans-serif; letter-spacing:.08em; color:var(--text3); }
+  .years a { color:var(--text2); margin-left:8px; text-decoration:none; border-bottom:1px dotted var(--text3); }
+  .years a:hover { color:var(--gold-l); }
+
+  .filters { background:var(--bg2); border-bottom:1px solid var(--border); padding:12px 32px; position:sticky; top:40px; z-index:100; }
+  .filters .inner { display:flex; flex-direction:column; gap:9px; }
+  .row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .row-label { font:400 11px 'Barlow Condensed',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--text3); min-width:70px; }
+  .btn { font:500 12px 'Barlow Condensed',sans-serif; letter-spacing:.06em; padding:4px 12px; border-radius:4px; border:1px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; transition:all .15s; }
+  .btn:hover { border-color:var(--border2); color:var(--text); }
+  .btn.on { border-color:var(--gold-d); background:rgba(var(--acc-rgb),.13); color:var(--gold-l); }
+  .btn.on-n { border-color:var(--n-bd); background:var(--n-bg); color:var(--n-tx); }
+  .btn.on-e { border-color:var(--e-bd); background:var(--e-bg); color:var(--e-tx); }
+  .btn.on-m { border-color:var(--g-bd); background:var(--g-bg); color:var(--g-tx); }
+
+  main { max-width:1200px; margin:0 auto; padding:22px 32px 44px; }
+  .info { font:400 12px 'Barlow Condensed',sans-serif; letter-spacing:.08em; color:var(--text3); margin-bottom:10px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; }
+  thead { background:var(--bg3); }
+  th { font:600 11px 'Barlow Condensed',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--text3); padding:10px 12px; text-align:left; border-bottom:1px solid var(--border2); white-space:nowrap; }
+  td { padding:10px 12px; vertical-align:top; line-height:1.5; }
+  tbody tr { border-bottom:1px solid var(--border); transition:background .1s; }
+  tbody tr:last-child { border-bottom:none; }
+  tbody tr:hover { background:rgba(var(--acc-rgb),.04); }
+  tr.sep td { background:rgba(var(--acc-rgb),.05); border-top:1px solid var(--border2); padding:5px 12px; font:600 11px 'Cinzel',serif; color:var(--gold-d); letter-spacing:.16em; text-transform:uppercase; }
+  tr.sep:hover { background:none; }
+  .c-tick { width:44px; text-align:center; }
+  .tick { width:22px; height:22px; border-radius:5px; border:1.5px solid var(--text3); background:transparent; color:transparent; cursor:pointer; font-size:14px; line-height:1; }
+  .tick:hover { border-color:var(--g-tx); }
+  tr.completed { background:var(--g-bg) !important; }
+  tr.completed td { color:var(--text2); }
+  tr.completed .tick { background:var(--g-tx); border-color:var(--g-tx); color:var(--bg2); }
+  tr.completed .num { color:var(--g-tx); }
+  tr.completed .desc strong { color:var(--g-tx); }
+  .num { font:600 16px 'Cinzel',serif; color:var(--gold); display:block; line-height:1; }
+  .tnum { font:400 10px 'Barlow Condensed',sans-serif; color:var(--text3); letter-spacing:.1em; margin-top:2px; }
+  .badge { display:inline-block; font:600 10px 'Barlow Condensed',sans-serif; letter-spacing:.1em; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin:1px 2px 1px 0; white-space:nowrap; }
+  .b-n { background:var(--n-bg); border:1px solid var(--n-bd); color:var(--n-tx); }
+  .b-e { background:var(--e-bg); border:1px solid var(--e-bd); color:var(--e-tx); }
+  .b-m { background:var(--g-bg); border:1px solid var(--g-bd); color:var(--g-tx); }
+  .desc { max-width:340px; font-size:13.5px; }
+  .desc strong { color:var(--gold-l); font-weight:600; }
+  .req { font:400 12.5px 'Barlow Condensed',sans-serif; color:var(--text2); max-width:220px; letter-spacing:.02em; }
+  .maps { max-width:220px; }
+  .tag { display:inline-block; background:var(--g-bg); border:1px solid var(--g-bd); color:var(--g-tx); font:400 11px 'Barlow Condensed',sans-serif; padding:1px 6px; border-radius:3px; margin:1px 2px 1px 0; letter-spacing:.05em; white-space:nowrap; }
+  .tag.all { background:rgba(var(--acc-rgb),.08); border-color:rgba(var(--acc-rgb),.3); color:var(--gold); }
+  .empty { text-align:center; padding:44px 16px; color:var(--text3); font:500 15px 'Cinzel',serif; letter-spacing:.06em; }
+  #check { display:none; max-width:1200px; margin:14px auto 0; padding:10px 14px; background:rgba(194,69,59,.12); border:1px solid var(--e-bd); border-radius:8px; font:12px/1.6 monospace; color:var(--e-tx); }
+
+  #ctx { position:fixed; z-index:9999; display:none; background:var(--bg3); border:1px solid var(--border2); border-radius:8px; box-shadow:0 8px 32px var(--shadow); padding:6px 0; min-width:200px; font-size:13px; }
+  #ctx.show { display:block; }
+  .ctx-title { padding:6px 14px 8px; font:400 10px 'Barlow Condensed',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--text3); border-bottom:1px solid var(--border); margin-bottom:4px; }
+  .ctx-item { padding:7px 14px; cursor:pointer; color:var(--text2); display:flex; gap:8px; align-items:center; }
+  .ctx-item:hover { background:var(--hov); color:var(--text); }
+  .ctx-item.ok { color:var(--g-tx); } .ctx-item.undo { color:var(--warn); } .ctx-item.danger { color:var(--bad); }
+  .ctx-sep { border-top:1px solid var(--border); margin:4px 0; }
+
+  footer { text-align:center; padding:18px; font:400 11px 'Barlow Condensed',sans-serif; letter-spacing:.1em; color:var(--text3); border-top:1px solid var(--border); }
+  @media (max-width:700px) {
+    body { padding:40px; } header, .filters { padding-left:10px; padding-right:10px; } main { padding:16px 10px 36px; }
+    h1 { font-size:20px; } .header-right { align-items:flex-start; } .desc { max-width:200px; } .req,.maps { max-width:130px; }
+  }
+
+  /* ---- points system ---- */
+  tr.trow td:first-child { box-shadow:inset 5px 0 0 var(--dc); }
+  tr.trow { background:linear-gradient(90deg,color-mix(in srgb,var(--dc) 10%,transparent),transparent 45%); }
+  tr.completed { background:var(--g-bg) !important; }
+  .dbadge { display:inline-block; font:600 11px 'Barlow Condensed',sans-serif; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:3px; color:#fff; background:var(--dc); text-shadow:0 1px 1px rgba(0,0,0,.35); white-space:nowrap; }
+  .dbadge b { margin-left:5px; font-weight:700; }
+  .legend .btn { display:inline-flex; align-items:center; gap:6px; }
+  .legend .btn .dot { width:10px; height:10px; border-radius:2px; background:var(--dc); }
+  .legend .btn.on-d { border-color:var(--dc); background:color-mix(in srgb,var(--dc) 22%,transparent); color:var(--text); }
+  .legend .btn small { color:var(--text3); font-size:11px; }
+  .c-num { width:46px; text-align:center; }
+  .c-num .num { font-size:18px; }
+  .c-prog { white-space:nowrap; min-width:150px; }
+  .step { display:inline-flex; align-items:center; gap:4px; }
+  .step input { width:62px; text-align:center; font:600 15px 'Barlow Condensed',sans-serif; color:var(--text); background:var(--bg2); border:1px solid var(--border2); border-radius:4px; padding:3px 2px; }
+  .step input:focus { outline:2px solid var(--gold-d); }
+  .sb { width:26px; height:26px; border-radius:4px; border:1px solid var(--border2); background:transparent; color:var(--text); font:600 16px/1 'Barlow',sans-serif; cursor:pointer; }
+  .sb:hover { background:rgba(var(--acc-rgb),.14); }
+  .parts { display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+  .part { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font:500 13px 'Barlow Condensed',sans-serif; letter-spacing:.04em; color:var(--text2); padding:3px 9px 3px 7px; border:1px solid var(--border2); border-radius:14px; background:transparent; user-select:none; }
+  .part:hover { border-color:var(--gold-d); color:var(--text); }
+  .part input { accent-color:var(--g-tx); width:15px; height:15px; margin:0; cursor:pointer; }
+  .part.on { background:var(--g-bg); border-color:var(--g-bd); color:var(--g-tx); }
+  .seeprizes { display:inline-block; margin-top:6px; font:500 12px 'Barlow Condensed',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold-d); }
+  .prizes { margin-top:34px; scroll-margin-top:70px; }
+  .prizes h2 { font:700 18px 'Cinzel',serif; letter-spacing:.06em; color:var(--gold-l); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border2); }
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .pcard { background:var(--wrap); border:1px solid var(--border); border-radius:10px; padding:12px 14px; transition:border-color .2s,background .2s; }
+  .pcard.got { background:var(--g-bg); border-color:var(--g-bd); }
+  .pc-at { font:600 14px 'Barlow Condensed',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .pcard.got .pc-at { color:var(--g-tx); } .pcard.got .pc-at::after { content:'  ✓'; }
+  .pcard ul { list-style:none; } .pcard li { padding:3px 0; font-size:13.5px; border-top:1px solid var(--border); }
+  .pcard li:first-child { border-top:none; } .pcard li.star { color:var(--gold-l); font-weight:600; }
+  .pcard.feat { grid-column:1 / -1; display:flex; gap:22px; align-items:center; }
+  .pc-img { flex:0 0 auto; width:168px; height:225px; }
+  .pc-img img { width:100%; height:100%; object-fit:cover; border-radius:10px; -webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 62%,transparent 100%); mask-image:radial-gradient(ellipse 62% 66% at 50% 48%,#000 62%,transparent 100%); }
+  .pc-body { flex:1; min-width:0; } .pcard.feat li { font-size:15px; padding:5px 0; }
+  .pach { margin-top:12px; font:italic 500 13.5px 'Barlow',sans-serif; color:var(--text2); }
+  @media (max-width:700px) { .pcard.feat { flex-direction:column; text-align:left; align-items:flex-start; } .pc-img { align-self:center; } }
+  .window { position:relative; z-index:1; background:rgba(var(--acc-rgb),.07); border-bottom:1px solid var(--border); padding:12px 32px; }
+  .win-in { display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .win-text { flex:1 1 420px; font-size:13.5px; line-height:1.5; color:var(--text2); }
+  .win-text b { color:var(--gold-l); font-family:'Cinzel',serif; font-size:13px; letter-spacing:.05em; }
+  .win-ctl { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .win-ctl label { font:500 13px 'Barlow Condensed',sans-serif; letter-spacing:.08em; color:var(--text2); text-transform:uppercase; }
+  .win-ctl input[type=date] { font:500 14px 'Barlow',sans-serif; color:var(--text); background:var(--bg2); border:1px solid var(--border2); border-radius:4px; padding:4px 8px; color-scheme:light; }
+  [data-theme="dark"] .win-ctl input[type=date] { color-scheme:dark; }
+  .win-res { flex-basis:100%; text-align:right; font:700 17px 'Cinzel',serif; color:var(--g-tx); letter-spacing:.03em; }
+  .win-res.hint { font:500 13px 'Barlow',sans-serif; color:var(--text3); letter-spacing:0; }
+  .win-res.warn { color:var(--warn); } .win-res.bad { color:var(--bad); }
+  @media (max-width:700px) { .window { padding:10px; } .win-res { text-align:left; font-size:15px; } }
+  .of { font:500 13px 'Barlow Condensed',sans-serif; color:var(--text2); letter-spacing:.04em; }
+  .single { font:500 13px 'Barlow Condensed',sans-serif; color:var(--text3); letter-spacing:.04em; }
+  tr.completed .single, tr.completed .of { color:var(--g-tx); }
+  .togg { margin-left:auto; }
+  .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px; margin-bottom:18px; }
+  .panel { background:var(--wrap); border:1px solid var(--border); border-radius:10px; padding:12px 16px 10px; }
+  .p-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .p-name { font:700 15px 'Cinzel',serif; color:var(--gold-l); letter-spacing:.05em; }
+  .p-pts { font:700 17px 'Cinzel',serif; color:var(--gold); }
+  .p-gifts { font:500 12px 'Barlow Condensed',sans-serif; color:var(--text2); letter-spacing:.08em; margin-left:auto; }
+  .track { position:relative; height:10px; margin:22px 14px 30px; border-radius:6px; background:rgba(var(--acc-rgb),.14); }
+  .track .fill { position:absolute; left:0; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg,var(--gold-d),var(--gold)); transition:width .25s; }
+  .gift { position:absolute; top:50%; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; border:2px solid var(--border2); background:var(--bg2); font-size:11px; line-height:18px; text-align:center; filter:grayscale(1); opacity:.75; }
+  .gift.got { filter:none; opacity:1; border-color:var(--g-tx); background:var(--g-bg); }
+  .gift i { position:absolute; top:24px; left:50%; transform:translateX(-50%); font:600 11px 'Barlow Condensed',sans-serif; font-style:normal; color:var(--text2); }
+  .gift.got i { color:var(--g-tx); }
+  .next { font:500 13px 'Barlow Condensed',sans-serif; letter-spacing:.05em; color:var(--text2); }
+  .next b { color:var(--gold); }
+  .panel details { margin-top:8px; }
+  .panel summary { cursor:pointer; font:500 12px 'Barlow Condensed',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--text3); }
+  .rw { display:flex; gap:10px; padding:5px 0; border-top:1px solid var(--border); font-size:13px; }
+  .rw:first-of-type { margin-top:6px; }
+  .rw .at { min-width:62px; font:600 13px 'Barlow Condensed',sans-serif; color:var(--text2); letter-spacing:.06em; }
+  .rw.got .at, .rw.got .items { color:var(--g-tx); }
+  .rw.got .at::before { content:'✓ '; }
+  .rw .items { color:var(--text); }
+  .rw.ach { font-style:italic; }
+  @media (max-width:900px), (max-height:720px) { .filters { position:static; } }
+  @media (max-width:700px) { .panels { grid-template-columns:1fr; } .c-prog { min-width:130px; } }
+</style>
+</head>
 <body>
+<canvas id="snow"></canvas>
 <div class="lt lt-t"></div><div class="lt lt-b"></div><div class="lt lt-l"></div><div class="lt lt-r"></div>
-<h1>🎄 RF4 - New Year's Challenge 2027</h1>
-<p>In progress</p>
-</body></html>
+<header>
+  <div class="inner">
+    <div class="header-top">
+      <h1><small>Russian Fishing 4</small><span id="h-title"></span><em id="h-year"></em></h1>
+      <div class="header-right">
+        <div class="ctrls">
+          <div class="theme" role="group" aria-label="Theme"><button data-theme-set="light" id="th-l"></button><button data-theme-set="dark" id="th-d"></button></div>
+          <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="ro">RO</button></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-val" id="st-n">0 / 0</div><div class="stat-lbl" id="sl-n"></div></div>
+          <div class="stat"><div class="stat-val" id="st-e">0 / 0</div><div class="stat-lbl" id="sl-e"></div></div>
+          <div class="stat"><div class="stat-val" id="st-t">0 / 0</div><div class="stat-lbl" id="sl-t"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="years" id="years"></div>
+  </div>
+</header>
+<div id="check"></div>
+<div class="window" id="window">
+  <div class="inner win-in">
+    <div class="win-text"><b id="win-title"></b><span id="win-text"></span></div>
+    <div class="win-ctl">
+      <label for="start-date" id="win-lbl"></label>
+      <input type="date" id="start-date">
+      <button class="btn" id="start-clear" type="button"></button>
+      <div class="win-res" id="win-res"></div>
+    </div>
+  </div>
+</div>
+<div class="filters">
+  <div class="inner">
+    <div class="row" id="tier-row"></div>
+    <div class="row legend" id="diff-row"></div>
+    <div class="row" id="map-row"></div>
+  </div>
+</div>
+<main>
+  <div class="panels" id="panels"></div>
+  <div class="info" id="info"></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="c-tick"></th><th class="c-num" id="th-n"></th><th id="th-diff"></th><th id="th-desc"></th><th id="th-prog"></th><th id="th-maps"></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div id="prizes"></div>
+</main>
+<footer id="footer"></footer>
+<div id="ctx">
+  <div class="ctx-title" id="ctx-title"></div>
+  <div class="ctx-item ok" id="ctx-ok"></div>
+  <div class="ctx-item undo" id="ctx-undo"></div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item danger" id="ctx-reset"></div>
+</div>
+<script id="data" type="application/json">{"year": 2027, "roman": "MMXXVII", "years": [2027], "diffs": {"easy": {"points": 1, "color": "#8c86ff", "name": {"en": "Easy", "de": "Einfach", "ro": "Ușor"}}, "medium": {"points": 2, "color": "#c771ce", "name": {"en": "Medium", "de": "Medium", "ro": "Mediu"}}, "challenging": {"points": 3, "color": "#ff911b", "name": {"en": "Challenging", "de": "Anspruchsvoll", "ro": "Provocator"}}}, "tiers": {"normal": {"total": 55, "count": 29, "gifts": [{"at": 3, "items": [{"en": "Pack of New Year's kvass", "de": "Neujahrs-Kwas-Packung", "ro": "Pachet de kvas de Anul Nou"}, {"en": "Monkey Cola pack", "de": "Monkey Cola-Packung", "ro": "Pachet Monkey Cola"}]}, {"at": 7, "items": [{"en": "METROPOLIA Milk Chocolate New Year's Gift Set", "de": "METROPOLIA Milchschokolade – Neujahrs-Geschenkset", "ro": "Set cadou METROPOLIA cu ciocolată cu lapte de Anul Nou"}, {"en": "METROPOLIA Dark Chocolate New Year's Gift Set", "de": "METROPOLIA Neujahrs-Geschenkset mit dunkler Schokolade", "ro": "Set cadou METROPOLIA cu ciocolată neagră de Anul Nou"}]}, {"at": 11, "items": [{"en": "Dream fish voucher", "de": "Traumfisch-Gutschein", "ro": "Voucher pentru peşte de vis"}]}, {"at": 16, "items": [{"en": "Elk Lake Essentials Lure Set", "de": "Elk Lake Essentials Köderset", "ro": "Set de momeli Elk Lake Essentials"}]}, {"at": 21, "items": [{"en": "Belaya Essentials lure set", "de": "Belaya Essentials Köderset", "ro": "Set de naluci Belaya Essentials"}, {"en": "Norwegian Sea Administration 3 day boat (A) rental", "de": "Verwaltung Europäisches Nordmeer Bootsverleih (A) für 3 Tage", "ro": "Administrația Mării Norvegiene Închiriere barca (A) pentru 3 zile"}]}, {"at": 27, "items": [{"en": "New Year's Sweater", "de": "Neujahrspullover", "ro": "Pulover de Anul Nou"}]}, {"at": 36, "items": [{"en": "Rod Kama Winter Tale 27 6 ML", "de": "Angelrute Kama Winter Tale 27 6 ML", "ro": "Undiță de pescuit Kama Winter Tale 27 6 ML"}, {"en": "Fair Roman Candle 8", "de": "Weihnachtsstand Roman Candle 8", "ro": "Târg Lumânare romană 8"}, {"en": "\"Second Chance\" Coupon", "de": "„Zweite Chance“-Gutschein", "ro": "Cupon „A doua șansă”"}, {"en": "Premium 3 days", "de": "Premium 3 Tage", "ro": "Premium 3 zile"}, {"en": "New Year's Prize MMXXVII", "img": "img/prize-normal.jpg", "de": "Neujahrspreis MMXXVII", "ro": "Premiul de Anul Nou MMXXVII"}]}], "achievement": {"en": "MMXXVII — Complete all MMXXVII New Year's tasks", "de": "MMXXVII — Erledige alle Neujahrsaufgaben MMXXVII", "ro": "MMXXVII — Finalizați toate sarcinile de Anul Nou MMXXVII"}}, "extra": {"total": 90, "count": 42, "gifts": [{"at": 3, "items": [{"en": "Snake Carbon New Year Set", "de": "Snake Carbon New Year Set", "ro": "Snake Carbon New Year Set"}]}, {"at": 6, "items": [{"en": "Coffee can", "de": "Kaffee in der Dose", "ro": "Cană de cafea"}]}, {"at": 9, "items": [{"en": "Kuori essentials lure set", "de": "Kuori essentials Köder-Set", "ro": "Set de momeli Kuori essentials"}]}, {"at": 14, "items": [{"en": "Berserk Hooks Rage Jig Series set", "de": "Berserk Hooks Rage Jig Series Set", "ro": "Berserk Hooks Set Rage Jig Series"}, {"en": "Set of softplastic lures", "de": "Set mit Weichplastikködern", "ro": "Set de naluci din plastic moale"}, {"en": "Copper Lake Tour", "de": "Kupfersee Tour", "ro": "Turul lacului Copper"}]}, {"at": 20, "items": [{"en": "Festive Lamp NY Set", "de": "Festive Lamp NY Set", "ro": "Set de lămpi festive NY"}, {"en": "Pure NY Waggler Set", "de": "Pure NY Waggler-Set", "ro": "Set de cârlige Waggler Pure NY"}]}, {"at": 26, "items": [{"en": "Varyag New Year's kjozh pack", "de": "Varyag Neujahrs-Kjozh-Verpackung", "ro": "Varyag Ambalaj kjozh de Anul Nou"}, {"en": "Tour Norwegian Sea", "de": "Europäisches Nordmeer Tour", "ro": "Turul Mării Norvegiei"}]}, {"at": 32, "items": [{"en": "New Year's Valenki", "de": "Valenki zum Neujahr", "ro": "Valenki de Anul Nou"}]}, {"at": 38, "items": [{"en": "Rod Kama Winter Tale 27 SM78ML", "de": "Angelrute Kama Winter Tale 27 SM78ML", "ro": "Undiță de pescuit Kama Winter Tale 27 SM78ML"}]}, {"at": 44, "items": [{"en": "Fiskarna New Year's lamp", "de": "Fiskarna New Year's lamp", "ro": "Fiskarna Lampa de Anul Nou"}]}, {"at": 53, "items": [{"en": "New Year's Mittens", "de": "Neujahrsfäustlinge", "ro": "Mănuși de Anul Nou"}]}, {"at": 62, "items": [{"en": "Reel Trident Admiral II 4000S NY", "de": "Angelrolle Trident Admiral II 4000S NY", "ro": "Mulinetă Trident Admiral II 4000S NY"}, {"en": "Rod Westhill Wingate Picker PF980H NY", "de": "Angelrute Westhill Wingate Picker PF980H NY", "ro": "Undiță de pescuit Westhill Wingate Picker PF980H NY"}, {"en": "Fair Roman Candle 12", "de": "Weihnachtsstand Roman Candle 12", "ro": "Târg Lumânare romană 12"}, {"en": "New Year's Prize MMXXVII EXTRA", "img": "img/prize-extra.jpg", "de": "Neujahrspreis MMXXVII EXTRA", "ro": "Premiul de Anul Nou MMXXVII EXTRA"}]}], "achievement": {"en": "MMXXVII PREMIUM — Complete all MMXXVII PREMIUM New Year's tasks", "de": "MMXXVII EXTRA — Erledige alle Neujahrsaufgaben MMXXVII EXTRA", "ro": "MMXXVII PREMIUM — Finalizați toate sarcinile de Anul Nou PREMIUM MMXXVII"}}}, "window": {"days": 60, "loginBefore": "2027-01-12", "latestEnd": "2027-03-13"}, "maps": {"mosq": {"en": "Mosquito Lake", "de": "Moskito-See", "ro": "Lacul Mosquito"}, "winding": {"en": "Winding Rivulet", "de": "Windenbach", "ro": "Winding Rivulet"}, "belaya": {"en": "Belaya River", "de": "Fluss Belaja", "ro": "Râul Belaya"}, "oldburg": {"en": "Old Burg Lake", "de": "Alte Festung", "ro": "Lacul Old Burg"}, "elk": {"en": "Elk Lake", "de": "Elk-See", "ro": "Lacul Elk"}, "bear": {"en": "Bear Lake", "de": "Bärensee", "ro": "Lacul Bear"}, "kuori": {"en": "Kuori Lake", "de": "Kuori-See", "ro": "Lacul Kuori"}, "sura": {"en": "Sura River", "de": "Fluss Sura", "ro": "Râul Sura"}, "volkhov": {"en": "Volkhov River", "de": "Fluss Wolchow", "ro": "Râul Volkhov"}, "donets": {"en": "Seversky Donets River", "de": "Fluss Seversky Donez", "ro": "Râul Seversky Donets"}, "ladoga": {"en": "Lake Ladoga", "de": "Ladogasee", "ro": "Lacul Ladoga"}, "archipelago": {"en": "Ladoga Archipelago", "de": "Ladoga-Archipel", "ro": "Arhipelagul Ladoga"}, "amber": {"en": "Amber Lake", "de": "Bernsteinsee", "ro": "Lacul Amber"}, "copper": {"en": "Copper Lake", "de": "Kupfersee", "ro": "Lacul Copper"}, "tunguska": {"en": "Lower Tunguska River", "de": "Untere Tunguska", "ro": "Râul Tunguska"}, "yama": {"en": "Yama River", "de": "Fluss Yama", "ro": "Râul Yama"}, "akhtuba": {"en": "Akhtuba River", "de": "Fluss Achtuba", "ro": "Râul Akhtuba"}, "norwegian": {"en": "Norwegian Sea", "de": "Europäisches Nordmeer", "ro": "Marea Norvegiană"}}, "tasks": [{"id": "normal-1", "tier": "normal", "n": 1, "diff": "easy", "target": 5, "unit": "", "maps": ["mosq"], "text": {"en": "Catch five species of fish using bloodworms at Mosquito Lake", "de": "Fange fünf verschiedene Fischarten mit Zuckmückenlarven am Moskito See", "ro": "Prinde cinci specii de pești folosind viermi de sânge la Lacul Mosquito"}}, {"id": "normal-2", "tier": "normal", "n": 2, "diff": "easy", "target": 5, "unit": "", "maps": ["winding"], "text": {"en": "Catch five species of fish at the Winding Rivulet using a spinning or casting rod", "de": "Fange fünf Fischarten am Windenbach mit einer Spinn- oder Castingrute.", "ro": "Prindeți cinci specii de pești la Winding Rivulet folosind o undiță de spinning sau de aruncare"}}, {"id": "normal-3", "tier": "normal", "n": 3, "diff": "easy", "target": 1, "unit": "", "maps": ["elk"], "text": {"en": "Catch a White Crappie weighing at least 600 grams at Elk Lake", "de": "Fange am Elk Lake einen Weißen Crappie mit einem Gewicht von mindestens 600 Gramm.", "ro": "Prindeți un crappie alb cu o greutate de cel puțin 600 de grame în Lacul Elk"}}, {"id": "normal-4", "tier": "normal", "n": 4, "diff": "easy", "target": 1, "unit": "", "maps": ["winding"], "text": {"en": "Catch a crucian carp or gibel carp weighing at least 800 grams on Winding Rivulet", "de": "Fange eine Karausche oder Giebel mit einem Gewicht von mindestens 800 Gramm am Windenbach.", "ro": "Prindeți un crap roșu sau un crap gibel cu o greutate de cel puțin 800 de grame pe râul Winding Rivulet"}}, {"id": "normal-5", "tier": "normal", "n": 5, "diff": "easy", "target": 1, "unit": "", "maps": ["mosq", "winding"], "text": {"en": "Catch a fish weighing at least 1 kg using caddisfly larva bait and float tackle at Mosquito Lake or the Winding Rivulet water bodies", "de": "Fange am Moskito See oder Windenbach einen Fisch von mindestens 1 kg mit Köcherfliegenlarven als Köder und einer Posenmontage.", "ro": "Prindeți un pește cu o greutate de cel puțin 1 kg folosind larve de tricotidă ca momeală și un echipament de pescuit cu plută în lacul Mosquito sau în pârâul Winding Rivulet"}}, {"id": "normal-6", "tier": "normal", "n": 6, "diff": "easy", "target": 4, "unit": "", "maps": ["elk"], "text": {"en": "Catch four fish species weighing no more than 100 grams at Elk Lake", "de": "Fange am Elk Lake vier verschiedene Fischarten mit einem Gewicht von jeweils höchstens 100 Gramm.", "ro": "Prindeți patru specii de pești cu o greutate de cel mult 100 de grame în Lacul Elk"}}, {"id": "normal-7", "tier": "normal", "n": 7, "diff": "easy", "target": 1, "unit": "", "maps": ["winding"], "text": {"en": "Catch an ide weighing at least 1 kg in the Winding Rivulet using a telescopic rod", "de": "Fange am Windenbach mit einer Stipprute einen Aland von mindestens 1 kg.", "ro": "Prinde un ide de cel puțin 1 kg în Winding Rivulet folosind o undiță telescopică"}}, {"id": "normal-8", "tier": "normal", "n": 8, "diff": "easy", "target": 1, "unit": "", "maps": ["mosq", "winding", "oldburg"], "text": {"en": "Catch a common roach weighing at least 800 grams at Mosquito Lake, Winding Rivulet, or Old Burg Lake", "de": "Fange am Moskito See, Windenbach oder der Alten Festung eine Rotauge mit einem Gewicht von mindestens 800 Gramm.", "ro": "Prindeți un plătică obișnuită cu o greutate de cel puțin 800 de grame în Lacul Mosquito, Winding Rivulet sau Lacul Old Burg"}}, {"id": "normal-9", "tier": "normal", "n": 9, "diff": "easy", "target": 3, "unit": "", "maps": ["belaya"], "text": {"en": "Catch three species of fish weighing at least 1 kg in the Belaya River", "de": "Fange am Belaja drei Fischarten mit einem Gewicht von jeweils mindestens 1 kg.", "ro": "Prindeți trei specii de pești cu o greutate de cel puțin 1 kg în râul Belaya"}}, {"id": "normal-10", "tier": "normal", "n": 10, "diff": "medium", "target": 1, "unit": "", "maps": ["winding"], "text": {"en": "Catch a Volga Zander weighing at least 350 grams in the Winding Rivulet", "de": "Fange einen Steinschill mit einem Gewicht von mindestens 350 Gramm am Windenbach.", "ro": "Prinde un șalău de pe Volga care cântărește cel puțin 350 de grame în Pârâul Șerpuitor"}}, {"id": "normal-11", "tier": "normal", "n": 11, "diff": "medium", "target": 1, "unit": "", "maps": ["mosq", "winding", "oldburg"], "text": {"en": "Catch a common carp weighing at least 1 kg at Mosquito Lake, Winding Rivulet, or Old Burg Lake using a telescopic rod", "de": "Fange mit einer Stipprute einen Schuppenkarpfen von mindestens 1 kg Gewicht am Moskito See, Windenbach oder an der Alten Festung.", "ro": "Prindeți un crap comun cu o greutate de cel puțin 1 kg în Lacul Mosquito, Winding Rivulet sau Lacul Old Burg, folosind o undiță telescopică"}}, {"id": "normal-12", "tier": "normal", "n": 12, "diff": "medium", "target": 12, "unit": "", "maps": ["oldburg"], "text": {"en": "Catch 12 fish species at the Old Burg Lake", "de": "Fange 12 Fischarten an der Alten Festung.", "ro": "Prinde 12 specii de pești în lacul Old Burg"}}, {"id": "normal-13", "tier": "normal", "n": 13, "diff": "medium", "target": 1, "unit": "", "maps": ["winding"], "text": {"en": "Catch a white-eye bream weighing at least 350 grams on Winding Rivulet.", "de": "Fange am Windenbach einen Zobel mit einem Gewicht von mindestens 350 Gramm.", "ro": "Prindeți un Cosac cu bot turtit care cântărește cel puțin 350 de grame pe Pârâul șerpuit."}}, {"id": "normal-14", "tier": "normal", "n": 14, "diff": "medium", "target": 1, "unit": "", "maps": ["mosq", "winding", "oldburg"], "text": {"en": "Catch a white bream weighing at least 500 grams using a telescopic rod at Mosquito Lake, Winding Rivulet or Old Burg Lake", "de": "Fange eine Güster mit einem Gewicht von mindestens 500 Gramm mit einer Stipprute am Moskito See, Windenbach oder der Alten Festung.", "ro": "Prindeți un plătică albă cu o greutate de cel puțin 500 de grame folosind o undiță telescopică la Lacul Mosquito, Winding Rivulet sau Lacul Old Burg"}}, {"id": "normal-15", "tier": "normal", "n": 15, "diff": "medium", "target": 1, "unit": "", "maps": ["belaya"], "text": {"en": "Catch a perch weighing at least 800 grams at the Belaya River", "de": "Fange an der Belaja einen Flussbarsch mit einem Gewicht von mindestens 800 Gramm.", "ro": "Prindeți un biban de cel puțin 800 de grame în râul Belaya"}}, {"id": "normal-16", "tier": "normal", "n": 16, "diff": "medium", "target": 1, "unit": "", "maps": ["mosq", "winding"], "text": {"en": "Catch a chub weighing at least 1 kg at Mosquito Lake or the Winding Rivulet using a spinning or casting rod", "de": "Fange am Moskito See oder Windenbach mit einer Spinn- oder Castingrute einen Döbel von mindestens 1 kg.", "ro": "Prindeți un chub cu o greutate de cel puțin 1 kg în Lacul Mosquito sau în pârâul Winding, folosind o undiță de spinning sau de casting"}}, {"id": "normal-17", "tier": "normal", "n": 17, "diff": "medium", "target": 1, "unit": "", "maps": ["bear"], "text": {"en": "Catch a total weight of 30 kg of any carp species with natural baits at Bear Lake", "de": "Fange ein Gesamtgewicht von 30 kg beliebiger Karpfenarten mit Naturködern am Bärensee", "ro": "Prindeți o captură cu o greutate totală de 30 kg din orice specie de crap, folosind momeală naturală, la Bear Lake"}}, {"id": "normal-18", "tier": "normal", "n": 18, "diff": "medium", "target": 7, "unit": "", "maps": ["kuori"], "text": {"en": "Catch seven species of fish at Kuori Lake on a spoon lure using a light or ultralight rod", "de": "Fange am Kuori-See 7 Fischarten mit einem Blinker und einer ultraleichten oder leichten Rute.", "ro": "Prindeți șapte specii de pești în Lacul Kuori cu o momeală tip lingură, folosind o undiță ușoară sau ultraușoară"}}, {"id": "normal-19", "tier": "normal", "n": 19, "diff": "medium", "target": 1, "unit": "", "maps": ["oldburg"], "text": {"en": "Catch a tench weighing at least 1.2 kg at Old Burg", "de": "Fange an der Alten Festung eine Schleie mit einem Gewicht von mindestens 1,2 kg.", "ro": "Prinde o lină de cel puțin 1,2 kg la Old Burg"}}, {"id": "normal-20", "tier": "normal", "n": 20, "diff": "medium", "target": 1, "unit": "", "maps": ["kuori"], "text": {"en": "Catch a vendace weighing at least 350 grams at Kuori Lake", "de": "Fange am Kuori-See eine Zwergmaräne mit einem Gewicht von mindestens 350 Gramm.", "ro": "Prindeți un vendace care cântărește cel puțin 350 de grame în Lacul Kuori"}}, {"id": "normal-21", "tier": "normal", "n": 21, "diff": "medium", "target": 2, "unit": "", "maps": ["mosq"], "text": {"en": "Catch a common carp and a mirror carp weighing at least 1 kg each at Mosquito Lake, using a picker rod", "de": "Fange am Moskito-See mit einer Picker-Rute einen Schuppenkarpfen und einen Spiegelkarpfen mit einem Gewicht von jeweils mindestens 1 kg.", "ro": "Prindeți un crap comun și un crap oglindă, fiecare cântărind cel puțin 1 kg, în Lacul Mosuito, folosind o undiță de tip „picker”"}, "parts": [{"en": "Common carp", "de": "Schuppenkarpfen", "ro": "Crap comun"}, {"en": "Mirror carp", "de": "Spiegelkarpfen", "ro": "Crap oglindă"}]}, {"id": "normal-22", "tier": "normal", "n": 22, "diff": "medium", "target": 5, "unit": "", "maps": ["bear"], "text": {"en": "Catch five species of fish weighing at least 500 grams on a bait from the larvae category using a picker or feeder rod at Bear Lake", "de": "Fange am Bärensee fünf Fischarten mit einem Gewicht von jeweils mindestens 500 Gramm, mit Ködern aus der Kategorie Larven und einer Feeder oder Pickerrute.", "ro": "Prindeți cinci specii de pești cu o greutate de cel puțin 500 de grame, folosind larve ca momeală și o undiță de tip „picker” sau „feeder”, la Lacul Bear"}}, {"id": "normal-23", "tier": "normal", "n": 23, "diff": "medium", "target": 2, "unit": "", "maps": ["elk"], "text": {"en": "Catch a channel catfish and a flathead catfish weighing at least 2 kg each at Elk Lake, using a spinning or casting rod and a skirted jig rig", "de": "Fange am Elk Lake mit einer Spinn- oder Castingrute und einem Skirted Jig jeweils einen Getüpfelten Gabelwels und einen Flachkopfwels mit einem Gewicht von mindestens 2 kg.", "ro": "Prindeți un somn de canal și un somn cu cap plat, fiecare cântărind cel puțin 2 kg, în Lacul Elk, folosind o undiță de spinning sau de aruncare și o montură jig cu fustă"}, "parts": [{"en": "Channel catfish", "de": "Getüpfelter Gabelwels", "ro": "Somn de canal"}, {"en": "Flathead catfish", "de": "Flachkopfwels", "ro": "Somn cu cap plat"}]}, {"id": "normal-24", "tier": "normal", "n": 24, "diff": "challenging", "target": 1, "unit": "", "maps": ["bear"], "text": {"en": "Catch a grass carp or black carp weighing at least 7 kg at Bear Lake, using a medium-power picker or feeder rod", "de": "Fange am Bärensee einen Weißen Amur oder Schwarzen Amur mit einem Gewicht von mindestens 7 kg mit einer Picker- oder Feederrute der Stärke Medium.", "ro": "Prindeți un crap de iarbă sau un crap negru cu o greutate de cel puțin 7 kg la Lacul Bear, folosind o undiță de tip „picker” sau de tip „feeder” de putere medie"}}, {"id": "normal-25", "tier": "normal", "n": 25, "diff": "challenging", "target": 2, "unit": "", "maps": ["mosq", "winding", "belaya", "elk"], "text": {"en": "Catch 2 different trophy or rare trophy fish on any of the listed water bodies", "de": "Fange 2 verschiedene Trophäenfische an einem der aufgeführten Gewässer.", "ro": "Prindeți 2 pești trofeu diferiți sau pești trofeu rari în oricare dintre corpurile de apă enumerate"}}, {"id": "normal-26", "tier": "normal", "n": 26, "diff": "challenging", "target": 1, "unit": "", "maps": ["mosq", "winding", "oldburg", "belaya"], "text": {"en": "Catch a bream weighing at least 3 kg at any of the listed water bodies", "de": "Fange in einem der aufgeführten Gewässer eine Brasse mit einem Gewicht von mindestens 3 kg.", "ro": "Prindeți un plătică cu o greutate de cel puțin 3 kg în oricare dintre corpurile de apă enumerate"}}, {"id": "normal-27", "tier": "normal", "n": 27, "diff": "challenging", "target": 3, "unit": "", "maps": ["kuori"], "text": {"en": "Catch three species of fish weighing at least 3.5 kg at Kuori Lake using the listed jig rigs", "de": "Fange am Kuori-See 3 Fischarten mit einem Gewicht von jeweils mindestens 3,5 kg mithilfe der aufgeführten Jig-Montagen.", "ro": "Prindeți trei specii de pești cu o greutate de cel puțin 3,5 kg în Lacul Kuori, folosind echipamentele de pescuit cu jig menționate"}}, {"id": "normal-28", "tier": "normal", "n": 28, "diff": "challenging", "target": 1, "unit": "", "maps": ["mosq", "winding", "oldburg", "belaya", "elk"], "text": {"en": "Catch a trophy at night in any of the listed bodies of water", "de": "Fange nachts einen Trophäenfisch in einem der aufgeführten Gewässer.", "ro": "Prindeți un pește de trofeu noaptea în oricare dintre corpurile de apă enumerate"}}, {"id": "normal-29", "tier": "normal", "n": 29, "diff": "challenging", "target": 9, "unit": "", "maps": ["bear"], "text": {"en": "Catch nine fish species weighing no more than 100 grams at Bear Lake using float tackle", "de": "Fange am Bärensee mit der Posenrute 9 verschiedene Fischarten mit einem Gewicht von jeweils maximal 100 Gramm.", "ro": "Prindeți nouă specii de pești cu o greutate de cel mult 100 de grame în Lacul Bear, folosind echipament de pescuit cu plută"}}, {"id": "extra-1", "tier": "extra", "n": 1, "diff": "easy", "target": 1, "unit": "", "maps": ["winding", "belaya"], "text": {"en": "Catch a zander weighing at least 800 grams on the Winding Rivulet or Belaya River", "de": "Fange einen Zander mit einem Gewicht von mindestens 800 Gramm am Windenbach oder Fluss Belaja", "ro": "Prindeți un șalău cu o greutate de cel puțin 800 de grame pe pârâul Winding sau pe râul Belaya"}}, {"id": "extra-2", "tier": "extra", "n": 2, "diff": "easy", "target": 3, "unit": "", "maps": ["elk"], "text": {"en": "Catch three species of fish weighing at least 650 grams at Elk Lake using a float fishing rig", "de": "Fange am Elk Lake mit einer Posenrute drei Fischarten mit einem Gewicht von jeweils mindestens 650 Gramm.", "ro": "Prindeți trei specii de pești cu o greutate de cel puțin 650 de grame în Lacul Elk, folosind un echipament de pescuit cu plută"}}, {"id": "extra-3", "tier": "extra", "n": 3, "diff": "easy", "target": 8, "unit": "", "maps": ["winding"], "text": {"en": "Catch eight species of fish at the Winding Rivulet water body using bottom fishing tackle", "de": "Fange acht Fischarten mit Grundruten am Windenbach.", "ro": "Prindeți opt specii de pești în cursul de apă „Winding Rivulet” folosind echipament de pescuit la fund"}}, {"id": "extra-4", "tier": "extra", "n": 4, "diff": "easy", "target": 1, "unit": "", "maps": ["elk"], "text": {"en": "Catch a red-eared sunfish weighing at least 850 grams at the Elk Lake", "de": "Fange am Elk Lake einen Rotohr-Sonnenbarsch mit einem Gewicht von mindestens 850 Gramm.", "ro": "Prindeți un pește-soare cu urechi roșii care cântărește cel puțin 850 de grame în Lacul Elk"}}, {"id": "extra-5", "tier": "extra", "n": 5, "diff": "easy", "target": 1, "unit": "", "maps": ["mosq"], "text": {"en": "Catch a fish weighing at least 2.5 kg at Mosquito Lake using a telescopic or bolognese rod", "de": "Fange am Moskito See mit einer Stippe oder Bolognesenrute einen Fisch von mindestens 2,5 kg.", "ro": "Prindeți un pește cu o greutate de cel puțin 2,5 kg în Lacul Mosquito, folosind o undiță sau o undiță de tip bolognese"}}, {"id": "extra-6", "tier": "extra", "n": 6, "diff": "easy", "target": 1, "unit": "", "maps": [], "text": {"en": "Catch a river mussel or a zebra mussel", "de": "Fang eine Flussmuschel oder eine Wandermuschel", "ro": "Prinde o scoică de râu sau o scoică zebră"}}, {"id": "extra-7", "tier": "extra", "n": 7, "diff": "easy", "target": 1, "unit": "", "maps": ["elk"], "text": {"en": "Catch a spotted bass weighing at least 500 grams at Elk Lake using a spinning or casting rod", "de": "Fange am Elk Lake mit einer Spinn- oder Castingrute einen Gepunkteten Barsch von mindestens 500 Gramm.", "ro": "Prindeți un biban pătat cu o greutate de cel puțin 500 de grame în Lacul Elk, folosind o undiță de spinning sau de aruncare"}}, {"id": "extra-8", "tier": "extra", "n": 8, "diff": "easy", "target": 1, "unit": "", "maps": ["kuori", "belaya"], "text": {"en": "Catch a European grayling weighing at least 1.2 kg at Kuori Lake or the Belaya River", "de": "Fange eine Äsche mit einem Gewicht von mindestens 1,2 kg am Kuori-See oder am Fluss Belaja", "ro": "Prindeți un lipan european cu o greutate de cel puțin 1,2 kg în Lacul Kuori sau pe râul Belaya"}}, {"id": "extra-9", "tier": "extra", "n": 9, "diff": "easy", "target": 1, "unit": "", "maps": ["winding"], "text": {"en": "Catch a trophy weighing no more than 700 grams at the Winding Rivulet water body", "de": "Fange eine Trophäe oder seltene Trophäe mit maximal 700 Gramm am Windenbach.", "ro": "Prindeți un pește-trofeu cu o greutate de cel mult 700 de grame în bazinul hidrografic Winding Rivulet"}}, {"id": "extra-10", "tier": "extra", "n": 10, "diff": "medium", "target": 12, "unit": "", "maps": ["elk"], "text": {"en": "Catch 12 species of fish weighing at least 500 grams at Elk Lake", "de": "Fange 12 Fischarten mit einem Gewicht von mindestens 500 Gramm am Elk Lake.", "ro": "Prindeți 12 specii de pești cu o greutate de cel puțin 500 de grame în Lacul Elk"}}, {"id": "extra-11", "tier": "extra", "n": 11, "diff": "medium", "target": 3, "unit": "", "maps": ["mosq", "winding", "oldburg", "bear", "belaya"], "text": {"en": "Catch three rare fish species in the listed bodies of water", "de": "Fange drei seltene Fischarten in den aufgeführten Gewässern.", "ro": "Prindeți trei specii rare de pești în corpurile de apă menționate"}}, {"id": "extra-12", "tier": "extra", "n": 12, "diff": "medium", "target": 1, "unit": "", "maps": ["kuori"], "text": {"en": "Catch a Sevan trout weighing at least 4 kg at Lake Kuori using a spinning or casting rod", "de": "Fange eine Sewan-Forelle mit einem Gewicht von mindestens 4 kg am Kuori-See mit einer Spinn- oder Castingrute.", "ro": "Prindeți un păstrăv Sevan cu o greutate de cel puțin 4 kg în Lacul Kuori, folosind o undiță de spinning sau de aruncare"}}, {"id": "extra-13", "tier": "extra", "n": 13, "diff": "medium", "target": 9, "unit": "", "maps": ["donets"], "text": {"en": "Catch nine fish species on the Seversky Donets River using a light or ultralight spinning or casting rod", "de": "Fange neun Fischarten am Fluss Seversky Donez mit einer leichten oder ultraleichten Spinn- oder Castingrute.", "ro": "Prindeți nouă specii de pești pe râul Seversky Donets folosind o undiță de spinning sau de aruncare ușoară sau ultraușoară"}}, {"id": "extra-14", "tier": "extra", "n": 14, "diff": "medium", "target": 10, "unit": "", "maps": ["kuori"], "text": {"en": "Catch 10 fish species at Lake Kuori using a telescopic rod and a line with a test strength of up to 3 kg", "de": "Fange 10 Fischarten am Kuori-See mit einer Stipprute und einer Schnur mit einer Tragkraft von maximal 3 kg.", "ro": "Prinde 10 specii de pești în Lacul Kuori folosind o undiță telescopică și o linie cu rezistență de până la 3 kg"}}, {"id": "extra-15", "tier": "extra", "n": 15, "diff": "medium", "target": 1, "unit": "", "maps": ["winding", "belaya"], "text": {"en": "Catch a dace weighing at least 200 grams in the Winding Rivulet or the Belaya River", "de": "Fange eine Hasel mit einem Gewicht von mindestens 200 Gramm am Windenbach oder an der Belaja.", "ro": "Prindeți un dace care cântărește cel puțin 200 de grame în Pârâul Winding sau în râul Belaya"}}, {"id": "extra-16", "tier": "extra", "n": 16, "diff": "medium", "target": 1, "unit": "", "maps": ["elk"], "text": {"en": "Catch a hybrid striped bass weighing at least 4 kg in Elk Lake", "de": "Fange einen Streifenbarsch mit einem Gewicht von mindestens 4 kg am Elk Lake.", "ro": "Prindeți un biban alb hibrid cu o greutate de cel puțin 4 kg în Lacul Elk"}}, {"id": "extra-17", "tier": "extra", "n": 17, "diff": "medium", "target": 1, "unit": "", "maps": ["winding", "sura"], "text": {"en": "Catch a nase weighing at least 600 grams in Winding Rivulet or the Sura River using an ultralight-class telescopic rod", "de": "Fange am Windenbach oder an der Sura mit einer ultraleichten Stipprute eine Nase von mindestens 600 Gramm.", "ro": "Prindeți un nase care cântărește cel puțin 600 de grame în Winding Rivulet sau în râul Sura, folosind o undiță de tip „whip rod” din clasa ultralight"}}, {"id": "extra-18", "tier": "extra", "n": 18, "diff": "medium", "target": 12, "unit": "", "maps": ["sura"], "text": {"en": "Catch 12 fish species weighing at least 1 kg at the Sura River using a light or ultralight class rod and line with a test of no more than 5 kg", "de": "Fange an der Sura 12 Fischarten mit einem Gewicht von mindestens 1 kg mit Ultralight oder Light Angelruten und einer Schnur mit einer Tragkraft von höchstens 5 kg.", "ro": "Prindeți 12 exemplare din 12 specii de pești cu o greutate de cel puțin 1 kg în râul Sura, folosind o undiță din clasa „light” sau „ultralight” și o linie cu o rezistență de cel mult 5 kg"}}, {"id": "extra-19", "tier": "extra", "n": 19, "diff": "medium", "target": 1, "unit": "", "maps": ["sura", "tunguska"], "text": {"en": "Catch a sterlet or a Siberian sterlet at the Sura River or Lower Tunguska River", "de": "Fange einen Sterlet oder einen sibirischen Sterlet am Fluss Sura oder an der Unteren Tunguska.", "ro": "Prindeți un sterlet sau un sterlet siberian pe râul Sura sau pe cursul inferior al râului Tunguska"}}, {"id": "extra-20", "tier": "extra", "n": 20, "diff": "medium", "target": 1, "unit": "", "maps": ["donets"], "text": {"en": "Catch a fish weighing at least 4 kg at the Seversky Donets River using a spinning or casting rod and a line with a test strength not exceeding 10 kg", "de": "Fange einen Fisch mit mindestens 4 kg am Seversky Donets mit einer Spinn- oder Castingrute und einer Schnur mit einer Tragkraft von maximal 10 kg", "ro": "Prindeți un pește cu o greutate de cel puțin 4 kg în râul Seversky Donets, folosind o undiță de spinning sau de aruncare și o linie cu o rezistență nominală de cel mult 10 kg"}}, {"id": "extra-21", "tier": "extra", "n": 21, "diff": "medium", "target": 16, "unit": "", "maps": ["amber"], "text": {"en": "Catch 16 species of fish at Amber Lake using a picker rod", "de": "Fange 16 Fischarten am Bernsteinsee mit einer Picker-Rute", "ro": "Prinde 16 specii de pești în Lacul Amber folosind o undiță cu cârlig"}}, {"id": "extra-22", "tier": "extra", "n": 22, "diff": "medium", "target": 1, "unit": "", "maps": ["belaya"], "text": {"en": "Catch a taimen weighing at least 9 kg in the Belaya River, using a casting rod", "de": "Fange einen Taimen von mindestens 9 kg am Fluss Belaya mit einer Castingrute", "ro": "Prindeți un taimen de cel puțin 9 kg în râul Belaya, folosind o undiță de aruncare"}}, {"id": "extra-23", "tier": "extra", "n": 23, "diff": "medium", "target": 1, "unit": "", "maps": ["donets"], "text": {"en": "Catch a pontic shad weighing at least 500 grams on the Seversky Donets River River using a Bolognese rod", "de": "Fange einen Donauhering mit einem Gewicht von mindestens 500 Gramm am Fluss Seversky Donets mit einer Bolognese-Rute", "ro": "Prindeți un pește-albastru cu o greutate de cel puțin 500 de grame pe râul Seversky Donets, folosind o undiță de tip bolognese"}}, {"id": "extra-24", "tier": "extra", "n": 24, "diff": "medium", "target": 1, "unit": "", "maps": ["volkhov"], "text": {"en": "Catch a Ladoga salmon weighing at least 1.5 kg in the Volkhov River using an ultralight-class spinning rod", "de": "Fange am Fluss Wolchow einen Ladoga-Lachs mit einem Gewicht von mindestens 1,5 kg mit einer Ultraleichten Spinnrute", "ro": "Prindeți un somon de Ladoga cu o greutate de cel puțin 1,5 kg în râul Volkhov, folosind o undiță de spinning din clasa ultralight"}}, {"id": "extra-25", "tier": "extra", "n": 25, "diff": "medium", "target": 1, "unit": "", "maps": ["oldburg"], "text": {"en": "Catch carp species with a total weight of at least 50 kg at Old Burg Lake, using a feeder rod and a reel no larger than size 3000", "de": "Fange Karpfen mit einem Gesamtgewicht von mindestens 50 kg an der Alten Festung mit einer Feederrute und einer Rolle der Größe bis maximal 3000.", "ro": "Prindeți crapi cu o greutate totală de cel puțin 50 kg la Lacul Old Burg, folosind o undiță de tip feeder și o mulinetă cu dimensiunea de cel mult 3000"}}, {"id": "extra-26", "tier": "extra", "n": 26, "diff": "medium", "target": 1, "unit": "", "maps": ["volkhov", "sura"], "text": {"en": "Catch a vimba weighing at least 1.1 kg in the Volkhov River or the Sura River", "de": "Fange eine Zärte mit einem Gewicht von mindestens 1,1 kg am Wolchow oder Fluss Sura.", "ro": "Prindeți un vimba cu greutate de cel puțin 1,1 kg în râul Volkhov sau în râul Sura"}}, {"id": "extra-27", "tier": "extra", "n": 27, "diff": "medium", "target": 1, "unit": "", "maps": ["winding", "volkhov", "sura"], "text": {"en": "Catch blue bream with a total weight of at least 1 kg at the Winding Rivulet, Volkhov River, or Sura River using a telescopic or bolognese rod", "de": "Fange Zopen mit einem Gesamtgewicht von mindestens 1 kg am Windenbach, am Wolchow oder an der Sura mit einer Stippe oder Bolognese-Rute.", "ro": "Prindeți plătică albastră cu o greutate totală de cel puțin 1 kg pe pârâul Winding, pe râul Volkhov sau pe râul Sura, folosind o undiță telescopică sau de tip bolognese"}}, {"id": "extra-28", "tier": "extra", "n": 28, "diff": "challenging", "target": 1, "unit": "", "maps": ["elk"], "text": {"en": "Catch a Largemouth Bass weighing at least 3 kg at Elk Lake using a spinning or casting rod and a reel size of 1000, 2000, or LP", "de": "Fange einen Forellenbarsch mit einem Gewicht von mindestens 3 kg am Elk Lake mit einer Spin- oder Castingrute und einer Rollengröße von 1000, 2000 oder LP", "ro": "Prindeți un biban cu gura mare cu o greutate de cel puțin 3 kg în Lacul Elk, folosind o undiță de spinning sau de casting și un mulinet de dimensiunea 1000, 2000 sau LP"}}, {"id": "extra-29", "tier": "extra", "n": 29, "diff": "challenging", "target": 1, "unit": "", "maps": ["sura"], "text": {"en": "Catch a silver carp or bighead carp weighing at least 10 kg in the Sura River using bottom tackle and a reel no larger than 4000", "de": "Fange einen Silberkarpfen oder Marmorkarpfen mit einem Gewicht von mindestens 10 kg am Fluss Sura mit Grundruten und einer Rollengröße von maximal 4000.", "ro": "Prindeți un crap argintiu sau un crap cu cap mare cu o greutate de cel puțin 10 kg în râul Sura, folosind echipament de pescuit la fund și o mulinetă cu dimensiunea de cel mult 4000"}}, {"id": "extra-30", "tier": "extra", "n": 30, "diff": "challenging", "target": 5, "unit": "", "maps": [], "text": {"en": "Catch five rare species of fish", "de": "Fange fünf seltene Fischarten", "ro": "Prinde cinci specii rare de pești"}}, {"id": "extra-31", "tier": "extra", "n": 31, "diff": "challenging", "target": 1, "unit": "", "maps": ["kuori", "oldburg"], "text": {"en": "Catch Ostrog whitefish or Kuori whitefish with a total weight of at least 3 kg at Kuori Lake or Old Burg Lake", "de": "Fange Ostrog-Felchen oder Kuori-Felchen mit einem Gesamtgewicht von mindestens 3 kg am Kuori-See oder der Alten Festung.", "ro": "Prindeți pește alb de tip Ostrog sau Kuori, cu o greutate totală de cel puțin 3 kg, în Lacul Kuori sau în Lacul Old Burg"}}, {"id": "extra-32", "tier": "extra", "n": 32, "diff": "challenging", "target": 14, "unit": "", "maps": [], "text": {"en": "Catch 14 species of fish weighing no more than 100 grams using a telescopic rod and line with no more than 1.5kg line test.", "de": "Fange 14 Fischarten mit einem Gewicht von höchstens 100 Gramm mit einer Stipprute und einer Schnur mit maximal 1,5 kg Tragkraft.", "ro": "Prindeți 14 specii de pești cu o greutate de cel mult 100 de grame, folosind o undiță telescopică și o linie cu o rezistență de cel mult 1,5 kg."}}, {"id": "extra-33", "tier": "extra", "n": 33, "diff": "challenging", "target": 1, "unit": "", "maps": ["bear", "amber", "copper"], "text": {"en": "Catch a barbel weighing at least 5.5 kg at Bear Lake, Amber Lake, or Copper Lake", "de": "Fange eine Barbe mit einem Gewicht von mindestens 5,5 kg am Bärensee, Bernsteinsee oder Kupfersee", "ro": "Prindeți un barbel cu o greutate de cel puțin 5,5 kg în Bear Lake, Amber Lake sau Copper Lake"}}, {"id": "extra-34", "tier": "extra", "n": 34, "diff": "challenging", "target": 1, "unit": "", "maps": ["tunguska", "yama"], "text": {"en": "Catch a sharp-snouted lenok weighing at least 3 kg in the waters of the Lower Tunguska River or the Yama River, using a lure from the \"Artificial Rodent\" category", "de": "Fange einen Lenok mit einem Gewicht von mindestens 3 kg an der Unteren Tunguska oder Fluss Yama mit dem Köder „Künstliches Nagetier“", "ro": "Prindeți un lenok cu bot ascuțit, cu o greutate de cel puțin 3 kg, în apele cursului inferior al râului Tunguska sau ale râului Yama, folosind momeala „Rozător artificial”"}}, {"id": "extra-35", "tier": "extra", "n": 35, "diff": "challenging", "target": 1, "unit": "", "maps": ["akhtuba"], "text": {"en": "Catch a Caspian Brown Trout weighing at least 12 kg in the Akhtuba River using a spinning or casting rod", "de": "Fange eine Kaspische Forelle mit einem Gewicht von mindestens 12 kg am Fluss Achtuba mit einer Spinn- oder Castingrute.", "ro": "Prindeți un păstrăv brun din Marea Caspică cu o greutate de cel puțin 12 kg în râul Akhtuba, folosind o undiță de spinning sau de aruncare"}}, {"id": "extra-36", "tier": "extra", "n": 36, "diff": "challenging", "target": 12, "unit": "", "maps": ["norwegian"], "text": {"en": "Catch 12 fish species from the shore at the Norwegian Sea", "de": "Fange 12 Fischarten vom Ufer des Europäischen Nordmeeres.", "ro": "Prindeți 12 specii de pești de pe malul Mării Norvegiene"}}, {"id": "extra-37", "tier": "extra", "n": 37, "diff": "challenging", "target": 1, "unit": "", "maps": ["ladoga", "archipelago"], "text": {"en": "Catch a trophy on Lake Ladoga or the Ladoga Archipelago using a jerkbait rod", "de": "Fange einen Trophäenfisch auf dem Ladogasee oder dem Ladoga-Archipel mit einer Jerkbait-Rute", "ro": "Prindeți un pește de trofeu pe Lacul Ladoga sau în Arhipelagul Ladoga folosind o undiță pentru jerkbait"}}, {"id": "extra-38", "tier": "extra", "n": 38, "diff": "challenging", "target": 9, "unit": "", "maps": ["tunguska"], "text": {"en": "Catch 9 species of fish in the Tunguska River using lure from the topwater wobbler category and a light or ultralight rod", "de": "Fange 9 Fischarten an der Unteren Tunguska mit einem Oberflächen Wobbler und einer leichten oder ultraleichten Rute", "ro": "Prindeți 9 specii de pești în râul Tunguska folosind o momeală de suprafață și o undiță ușoară sau ultraușoară"}}, {"id": "extra-39", "tier": "extra", "n": 39, "diff": "challenging", "target": 8, "unit": "", "maps": ["amber", "copper"], "text": {"en": "Catch eight carp species weighing at least 1 kg on Amber Lake or Copper Lake using a telescopic rod", "de": "Fange acht Karpfenarten mit einem Gewicht von mindestens 1 kg am Bernsteinsee oder Kupfersee mit einer Stipprute.", "ro": "Prindeți opt specii de crap cu o greutate de cel puțin 1 kg pe Lacul Amber sau Lacul Copper, folosind o undiță telescopică"}}, {"id": "extra-40", "tier": "extra", "n": 40, "diff": "challenging", "target": 1, "unit": "", "maps": ["volkhov", "sura", "akhtuba"], "text": {"en": "Catch a catfish weighing at least 50 kg on the Volkhov River, Sura River, or Akhtuba River", "de": "Fange einen Wels mit einem Gewicht von mindestens 50 kg am Fluss Wolchow, Fluss Sura oder Fluss Achtuba.", "ro": "Prindeți un somn cu o greutate de cel puțin 50 kg pe râul Volkhov, pe râul Sura sau pe râul Akhtuba"}}, {"id": "extra-41", "tier": "extra", "n": 41, "diff": "challenging", "target": 1, "unit": "", "maps": ["copper"], "text": {"en": "Catch a Kvolsdorfsky tench weighing at least 1.5 kg at Copper Lake, using a picker or feeder rod and a reel no larger than size 2000", "de": "Fange eine Kvolsdorfsky-Schleie mit einem Gewicht von mindestens 1,5 kg am Kupfersee, mit Picker- oder Feederrute und einer Rollengröße von maximal 2000", "ro": "Prindeți o lină de tip Kvolsdorfsky cu o greutate de cel puțin 1,5 kg în Lacul Copper, folosind o undiță de tip „picker” sau „feeder” și un mulinet de dimensiuni de cel mult 2000"}}, {"id": "extra-42", "tier": "extra", "n": 42, "diff": "challenging", "target": 1, "unit": "", "maps": ["archipelago"], "text": {"en": "Catch a Ladoga Lake Whitefish weighing at least 2 kg at the Ladoga Archipelago using float tackle", "de": "Fange am Ladoga-Archipel mit Posenruten ein Ladogasee Felchen mit einem Gewicht von mindestens 2 kg", "ro": "Prindeți un pește alb din Lacul Ladoga cu o greutate de cel puțin 2 kg în Arhipelagul Ladoga, folosind o undiță cu plută"}}]}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var YEAR = DATA.year, ROMAN = DATA.roman, LANGS = ['en', 'de', 'ro'], DIFFS = ['easy', 'medium', 'challenging'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  var UI = {
+    en: { winTitle:"Time limit", winText:"60 days from the day you start. Log in to the game before {login}, 00:00 UTC to get the tasks. From then you have {days} days to finish them, so the latest anyone can finish is {end}.", startedOn:"I started on:", clearBtn:"Clear", daysLeft:"{n} days left · ends {d}", dayLeft:"1 day left · ends {d}", lastDay:"Last day · ends today ({d})", timeUp:"Time is up · ended {d}", startsIn:"Starts in {n} days · ends {d}", pickDay:"Pick the day you first logged in to see your personal deadline.", capNote:"(event deadline)", prizes:'Prizes', seePrizes:'All prizes ↓', topPrize:'Top prize', themeL:'☀ Light', themeD:'🌙 Dark', title:"New Year's Challenge", tier:'Tier', all:'All', normal:'Normal', extra:'Extra', premium:'Premium',
+      diff:'Difficulty', map:'Map', allMaps:'All maps', pts:'pts', points:'points', hideDone:'Hide completed',
+      thNum:'#', thDiff:'Difficulty', thDesc:'Task', thProg:'Progress', thMaps:'Maps',
+      done:'Done', tasks:'Tasks', gifts:'Gifts', rewards:'Rewards', achievement:'Achievement', unit_kg:'kg',
+      next:'Next gift at {p} points · {n} to go', allGifts:'All gifts unlocked', results:'{n} of {total} tasks shown',
+      hint:'Set the counter with + / − or type a number. Right-click a row to mark it completed.', empty:'No tasks match the selected filters',
+      mark:'Mark as completed', unmark:'Reset this task', reset:'Reset all progress', confirmReset:'Reset all progress?',
+      footer:'Progress is saved in this browser only', tick:'Toggle completed', years:'Other years', minus:'Decrease', plus:'Increase', gift:'Gift',
+      easy:'Easy', medium:'Medium', challenging:'Challenging' },
+    de: { winTitle:"Zeitlimit", winText:"{days} Tage ab dem Tag, an dem du startest. Melde dich vor dem {login}, 00:00 UTC im Spiel an, um die Aufgaben zu erhalten. Ab dann hast du {days} Tage Zeit, sie zu erledigen – spätestens am {end} ist Schluss.", startedOn:"Ich habe gestartet am:", clearBtn:"Löschen", daysLeft:"Noch {n} Tage · endet am {d}", dayLeft:"Noch 1 Tag · endet am {d}", lastDay:"Letzter Tag · endet heute ({d})", timeUp:"Zeit abgelaufen · endete am {d}", startsIn:"Beginnt in {n} Tagen · endet am {d}", pickDay:"Wähle den Tag deiner ersten Anmeldung, um deine persönliche Frist zu sehen.", capNote:"(Event-Ende)", prizes:'Preise', seePrizes:'Alle Preise ↓', topPrize:'Hauptpreis', themeL:'☀ Hell', themeD:'🌙 Dunkel', title:'Neujahrsherausforderung', tier:'Kategorie', all:'Alle', normal:'Normal', extra:'Extra', premium:'Premium',
+      diff:'Schwierigkeit', map:'Gewässer', allMaps:'Alle Gewässer', pts:'Pkt.', points:'Punkte', hideDone:'Erledigte ausblenden',
+      thNum:'Nr.', thDiff:'Schwierigkeit', thDesc:'Aufgabe', thProg:'Fortschritt', thMaps:'Gewässer',
+      done:'Erledigt', tasks:'Aufgaben', gifts:'Geschenke', rewards:'Belohnungen', achievement:'Erfolg', unit_kg:'kg',
+      next:'Nächstes Geschenk bei {p} Punkten · noch {n}', allGifts:'Alle Geschenke freigeschaltet', results:'{n} von {total} Aufgaben angezeigt',
+      hint:'Zähler mit + / − setzen oder Zahl eingeben. Rechtsklick auf eine Zeile zum Abschließen.', empty:'Keine Aufgaben entsprechen den gewählten Filtern',
+      mark:'Als erledigt markieren', unmark:'Diese Aufgabe zurücksetzen', reset:'Gesamten Fortschritt zurücksetzen', confirmReset:'Gesamten Fortschritt zurücksetzen?',
+      footer:'Der Fortschritt wird nur in diesem Browser gespeichert', tick:'Erledigt umschalten', years:'Andere Jahre', minus:'Verringern', plus:'Erhöhen', gift:'Geschenk',
+      easy:'Einfach', medium:'Medium', challenging:'Anspruchsvoll' },
+    ro: { winTitle:"Limită de timp", winText:"{days} de zile din ziua în care începi. Intră în joc înainte de {login}, 00:00 UTC pentru a primi sarcinile. De atunci ai {days} de zile să le termini, deci cel mai târziu se poate termina pe {end}.", startedOn:"Am început pe:", clearBtn:"Șterge", daysLeft:"Mai sunt {n} zile · se termină pe {d}", dayLeft:"Mai este 1 zi · se termină pe {d}", lastDay:"Ultima zi · se termină azi ({d})", timeUp:"Timpul a expirat · s-a încheiat pe {d}", startsIn:"Începe în {n} zile · se termină pe {d}", pickDay:"Alege ziua în care ai intrat prima dată în joc pentru a vedea termenul tău personal.", capNote:"(limita evenimentului)", prizes:'Premii', seePrizes:'Toate premiile ↓', topPrize:'Premiul final', themeL:'☀ Luminos', themeD:'🌙 Întunecat', title:'Provocarea de Anul Nou', tier:'Categorie', all:'Toate', normal:'Normal', extra:'Extra', premium:'Premium',
+      diff:'Dificultate', map:'Hartă', allMaps:'Toate hărțile', pts:'p.', points:'puncte', hideDone:'Ascunde finalizatele',
+      thNum:'Nr.', thDiff:'Dificultate', thDesc:'Sarcină', thProg:'Progres', thMaps:'Hărți',
+      done:'Finalizate', tasks:'Sarcini', gifts:'Cadouri', rewards:'Recompense', achievement:'Realizare', unit_kg:'kg',
+      next:'Următorul cadou la {p} puncte · încă {n}', allGifts:'Toate cadourile deblocate', results:'{n} din {total} sarcini afișate',
+      hint:'Setează contorul cu + / − sau scrie un număr. Click dreapta pe un rând pentru a-l finaliza.', empty:'Nicio sarcină nu corespunde filtrelor',
+      mark:'Marchează ca finalizată', unmark:'Resetează această sarcină', reset:'Resetează tot progresul', confirmReset:'Resetezi tot progresul?',
+      footer:'Progresul este salvat doar în acest browser', tick:'Comută finalizat', years:'Alți ani', minus:'Scade', plus:'Crește', gift:'Cadou',
+      easy:'Ușor', medium:'Mediu', challenging:'Provocator' }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var LS_PROGRESS = 'rf4_nyc_' + YEAR, LS_LANG = 'rf4_nyc_lang';
+  function detectLang() {
+    var q = (params.get('lang') || '').toLowerCase();
+    if (LANGS.indexOf(q) >= 0) return q;
+    var s = store.get(LS_LANG); if (LANGS.indexOf(s) >= 0) return s;
+    var n = ((navigator.language || 'en') + '').slice(0, 2).toLowerCase();
+    return LANGS.indexOf(n) >= 0 ? n : 'en';
+  }
+  var ctxAt = 0, lang = detectLang(), curTier = 'all', curDiff = 'all', curMap = 'all', hideDone = false, ctxId = null, openRw = {};
+  var counts = {};
+  try { counts = JSON.parse(store.get(LS_PROGRESS) || '{}') || {}; if (Array.isArray(counts)) counts = {}; } catch (e) { counts = {}; }
+  function save() { store.set(LS_PROGRESS, JSON.stringify(counts)); }
+
+  function t(k, v) {
+    var s = (UI[lang] && UI[lang][k] != null) ? UI[lang][k] : UI.en[k];
+    if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]);
+    return s;
+  }
+  function pick(o) { return o ? (o[lang] || o.en || '') : ''; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function mapName(k) { return pick(DATA.maps[k]) || k; }
+  function tierName(tier) { return tier === 'normal' ? ROMAN : ROMAN + ' EXTRA'; }
+  function dName(d) { return (DATA.diffs[d].name && DATA.diffs[d].name[lang]) || t(d); }
+  function pointsOf(x) { return DATA.diffs[x.diff].points; }
+
+  var TASKS = DATA.tasks.map(function (x) { x.maps = x.maps && x.maps.length ? x.maps : ['*']; return x; })
+    .sort(function (a, b) { return (a.tier === b.tier ? 0 : (a.tier === 'normal' ? -1 : 1)) || a.n - b.n; });
+  var BYID = {}; TASKS.forEach(function (x) { BYID[x.id] = x; });
+  function onMap(x, m) { return m === 'all' || x.maps.indexOf('*') >= 0 || x.maps.indexOf(m) >= 0; }
+
+  function pstate(x) { var a = counts[x.id]; return Array.isArray(a) ? a : []; }
+  function cnt(x) { if (x.parts) return pstate(x).filter(Boolean).length; var v = Number(counts[x.id]) || 0; return Math.max(0, Math.min(x.target, v)); }
+  function isDone(x) { return cnt(x) >= x.target; }
+  function setPart(x, i, on) {
+    var a = pstate(x).slice(); while (a.length < x.parts.length) a.push(0); a[i] = on ? 1 : 0;
+    if (a.some(Boolean)) counts[x.id] = a; else delete counts[x.id]; save();
+  }
+  function setCount(x, v) {
+    if (x.parts) { if (v >= x.target) counts[x.id] = x.parts.map(function () { return 1; }); else delete counts[x.id]; save(); return; }
+    v = Math.round((Number(v) || 0) * 10) / 10; v = Math.max(0, Math.min(x.target, v));
+    if (v) counts[x.id] = v; else delete counts[x.id];
+    save();
+  }
+  function earned(tier) { return TASKS.reduce(function (a, x) { return a + (x.tier === tier && isDone(x) ? pointsOf(x) : 0); }, 0); }
+
+  function buildStatic() {
+    document.documentElement.lang = lang;
+    document.title = 'RF4 — ' + t('title') + ' ' + ROMAN;
+    $('h-title').textContent = t('title'); $('h-year').textContent = ROMAN + ' · ' + YEAR;
+    $('sl-n').textContent = t('normal') + ' · ' + t('pts'); $('sl-e').textContent = t('extra') + ' · ' + t('pts'); $('sl-t').textContent = t('done');
+    $('th-n').textContent = t('thNum'); $('th-diff').textContent = t('thDiff'); $('th-desc').textContent = t('thDesc');
+    $('th-prog').textContent = t('thProg'); $('th-maps').textContent = t('thMaps');
+    $('footer').textContent = 'RF4 · ' + t('title') + ' ' + ROMAN + ' · ' + t('footer');
+    renderWindow();
+    $('th-l').textContent = t('themeL'); $('th-d').textContent = t('themeD'); syncTheme();
+    $('ctx-ok').textContent = '✓ ' + t('mark'); $('ctx-undo').textContent = '↩ ' + t('unmark'); $('ctx-reset').textContent = '⊘ ' + t('reset');
+    Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+    var yrs = (DATA.years || []).filter(function (y) { return y !== YEAR; });
+    $('years').innerHTML = yrs.length ? esc(t('years')) + ':' + yrs.map(function (y) { return '<a href="../' + y + '/index.html' + location.search + '">' + y + '</a>'; }).join('') : '';
+  }
+  var LS_START = 'rf4_nyc_' + YEAR + '_start';
+  function utc(str) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; }
+  function fmtDate(ms) {
+    try {
+      var parts = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(ms)), o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.weekday + ', ' + o.day + ' ' + o.month + ' ' + o.year;
+    } catch (e) { return new Date(ms).toISOString().slice(0, 10); }
+  }
+  function renderWindow() {
+    var W = DATA.window; if (!W) { $('window').style.display = 'none'; return; }
+    $('win-title').textContent = t('winTitle') + ' — ';
+    $('win-text').textContent = t('winText', { days: W.days, login: fmtDate(utc(W.loginBefore)), end: fmtDate(utc(W.latestEnd)) });
+    $('win-lbl').textContent = t('startedOn'); $('start-clear').textContent = t('clearBtn');
+    var sv = store.get(LS_START), start = utc(sv), box = $('win-res'); $('start-date').value = start != null ? sv : '';
+    if (start == null) { box.className = 'win-res hint'; box.textContent = t('pickDay'); return; }
+    var end = start + W.days * 86400000, capped = false, latest = utc(W.latestEnd);
+    if (latest != null && end > latest) { end = latest; capped = true; }
+    var n = new Date(), today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var left = Math.round((end - today) / 86400000), d = fmtDate(end) + (capped ? ' ' + t('capNote') : ''), msg, cls = 'win-res';
+    if (today < start) { msg = t('startsIn', { n: Math.round((start - today) / 86400000), d: d }); }
+    else if (left < 0) { msg = t('timeUp', { d: d }); cls += ' bad'; }
+    else if (left === 0) { msg = t('lastDay', { d: d }); cls += ' warn'; }
+    else if (left === 1) { msg = t('dayLeft', { d: d }); cls += ' warn'; }
+    else { msg = t('daysLeft', { n: left, d: d }); if (left <= 7) cls += ' warn'; }
+    box.className = cls; box.textContent = msg;
+  }
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function syncTheme() { Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.classList.toggle('on', b.dataset.themeSet === curTheme()); }); }
+
+  function tierMatch(x) { return curTier === 'all' || x.tier === curTier; }
+  function buildFilters() {
+    $('tier-row').innerHTML = '<span class="row-label">' + esc(t('tier')) + '</span>' +
+      '<button class="btn' + (curTier === 'all' ? ' on' : '') + '" data-tier="all">' + esc(t('all')) + '</button>' +
+      '<button class="btn' + (curTier === 'normal' ? ' on-n' : '') + '" data-tier="normal">' + esc(t('normal')) + ' · ' + ROMAN + '</button>' +
+      '<button class="btn' + (curTier === 'extra' ? ' on-e' : '') + '" data-tier="extra">' + esc(t('extra')) + ' · ' + ROMAN + ' EXTRA (' + esc(t('premium')) + ')</button>' +
+      '<button class="btn togg' + (hideDone ? ' on' : '') + '" data-hide="1">' + (hideDone ? '☑ ' : '☐ ') + esc(t('hideDone')) + '</button>';
+    var h = '<span class="row-label">' + esc(t('diff')) + '</span><button class="btn' + (curDiff === 'all' ? ' on' : '') + '" data-diff="all">' + esc(t('all')) + '</button>';
+    DIFFS.forEach(function (d) {
+      var list = TASKS.filter(function (x) { return x.diff === d && tierMatch(x); });
+      var dn = list.filter(isDone).length;
+      h += '<button class="btn' + (curDiff === d ? ' on-d' : '') + '" style="--dc:' + DATA.diffs[d].color + '" data-diff="' + d + '"><span class="dot"></span>' +
+        esc(dName(d)) + ' +' + DATA.diffs[d].points + ' <small>' + dn + '/' + list.length + '</small></button>';
+    });
+    $('diff-row').innerHTML = h;
+    var keys = [];
+    TASKS.forEach(function (x) { x.maps.forEach(function (m) { if (m !== '*' && keys.indexOf(m) < 0) keys.push(m); }); });
+    keys.sort(function (a, b) { return mapName(a).localeCompare(mapName(b), lang); });
+    var mr = '<span class="row-label">' + esc(t('map')) + '</span><button class="btn' + (curMap === 'all' ? ' on-m' : '') + '" data-map="all">' + esc(t('allMaps')) + '</button>';
+    keys.forEach(function (k) { mr += '<button class="btn' + (curMap === k ? ' on-m' : '') + '" data-map="' + esc(k) + '">' + esc(mapName(k)) + '</button>'; });
+    $('map-row').innerHTML = mr;
+  }
+
+  function panelHtml(tier) {
+    var T = DATA.tiers[tier], got = earned(tier), gifts = T.gifts, last = gifts[gifts.length - 1].at;
+    var reached = gifts.filter(function (g) { return got >= g.at; }).length;
+    var nextG = gifts.filter(function (g) { return got < g.at; })[0];
+    var h = '<div class="panel"><div class="p-head"><span class="p-name">' + esc(tierName(tier)) + '</span><span class="p-pts">' + got + ' / ' + T.total + ' ' + esc(t('pts')) +
+      '</span><span class="p-gifts">🎁 ' + reached + ' / ' + gifts.length + '</span></div>';
+    h += '<div class="track"><div class="fill" style="width:' + Math.min(100, got / last * 100) + '%"></div>';
+    gifts.forEach(function (g) { h += '<span class="gift' + (got >= g.at ? ' got' : '') + '" style="left:' + (g.at / last * 100) + '%" title="' + esc(t('gift') + ' ' + g.at + ' ' + t('pts')) + '">🎁<i>' + g.at + '</i></span>'; });
+    h += '</div><div class="next">' + (nextG ? t('next', { p: '<b>' + nextG.at + '</b>', n: '<b>' + (nextG.at - got) + '</b>' }) : esc(t('allGifts'))) + '</div>';
+    return h + '<a class="seeprizes" href="#prizes-' + tier + '">' + esc(t('seePrizes')) + '</a></div>';
+  }
+
+  function stepHtml(x) {
+    var c = cnt(x), unit = x.unit ? ' ' + t('unit_' + x.unit) : '';
+    if (x.parts) {
+      var st = pstate(x);
+      return '<div class="parts">' + x.parts.map(function (pp, i) {
+        return '<label class="part' + (st[i] ? ' on' : '') + '"><input type="checkbox" data-part="' + i + '" data-id="' + esc(x.id) + '"' + (st[i] ? ' checked' : '') + '><span>' + esc(pick(pp)) + '</span></label>';
+      }).join('') + '</div>';
+    }
+    if (x.target <= 1) return '<span class="single">' + c + ' / ' + x.target + '</span>';
+    return '<div class="step"><button class="sb" data-act="dec" aria-label="' + esc(t('minus')) + '">−</button>' +
+      '<input type="number" inputmode="decimal" min="0" max="' + x.target + '" step="any" value="' + c + '" data-id="' + esc(x.id) + '">' +
+      '<button class="sb" data-act="inc" aria-label="' + esc(t('plus')) + '">+</button><span class="of">/ ' + x.target + unit + '</span></div>';
+  }
+
+  function renderPanels() {
+    var tiers = curTier === 'all' ? ['normal', 'extra'] : [curTier];
+    $('panels').innerHTML = tiers.map(panelHtml).join('');
+  }
+  function prizesHtml(tier) {
+    var T = DATA.tiers[tier], got = earned(tier), last = T.gifts[T.gifts.length - 1].at;
+    var h = '<section class="prizes" id="prizes-' + tier + '"><h2>' + esc(tierName(tier)) + ' — ' + esc(t('prizes')) + '</h2><div class="pgrid">';
+    T.gifts.forEach(function (g) {
+      var img = ''; g.items.forEach(function (i) { if (i.img) img = i.img; });
+      var feat = g.at === last && img;
+      h += '<div class="pcard' + (feat ? ' feat' : '') + (got >= g.at ? ' got' : '') + '" data-tier="' + tier + '" data-at="' + g.at + '">';
+      if (feat) h += '<div class="pc-img"><img src="' + esc(img) + '" alt="' + esc(pick(g.items[g.items.length - 1])) + '" loading="lazy"></div>';
+      h += '<div class="pc-body"><div class="pc-at">🎁 ' + g.at + ' ' + esc(t('pts')) + (feat ? ' · ' + esc(t('topPrize')) : '') + '</div><ul>' +
+        g.items.map(function (i) { return '<li' + (i.img ? ' class="star"' : '') + '>' + esc(pick(i)) + '</li>'; }).join('') + '</ul></div></div>';
+    });
+    h += '</div>';
+    if (T.achievement) h += '<div class="pach">★ ' + esc(t('achievement')) + ': ' + esc(pick(T.achievement)) + '</div>';
+    return h + '</section>';
+  }
+  function renderPrizes() { $('prizes').innerHTML = (curTier === 'all' ? ['normal', 'extra'] : [curTier]).map(prizesHtml).join(''); }
+  function updatePrizes() {
+    var g = { normal: earned('normal'), extra: earned('extra') };
+    Array.prototype.forEach.call(document.querySelectorAll('.pcard'), function (c) { c.classList.toggle('got', g[c.dataset.tier] >= Number(c.dataset.at)); });
+  }
+  function renderStats() {
+    var tn = DATA.tiers.normal.total, te = DATA.tiers.extra.total, d = TASKS.filter(isDone).length;
+    $('st-n').textContent = earned('normal') + ' / ' + tn; $('st-e').textContent = earned('extra') + ' / ' + te; $('st-t').textContent = d + ' / ' + TASKS.length;
+  }
+  function render() {
+    renderStats(); renderPanels(); renderPrizes();
+    var shown = TASKS.filter(function (x) { return tierMatch(x) && (curDiff === 'all' || x.diff === curDiff) && onMap(x, curMap); });
+    $('info').textContent = t('results', { n: shown.length, total: TASKS.length }) + ' · ' + t('hint');
+    var tb = $('tbody');
+    if (!shown.length) { tb.innerHTML = '<tr><td colspan="6"><div class="empty">' + esc(t('empty')) + '</div></td></tr>'; return; }
+    var html = '', last = '';
+    shown.forEach(function (x) {
+      if (x.tier !== last) { last = x.tier; html += '<tr class="sep"><td colspan="6">' + esc(tierName(x.tier)) + '</td></tr>'; }
+      var done = isDone(x);
+      var tags = x.maps.map(function (m) { return '<span class="tag' + (m === '*' ? ' all' : '') + '">' + esc(m === '*' ? t('allMaps') : mapName(m)) + '</span>'; }).join('');
+      html += '<tr class="trow' + (done ? ' completed' : '') + '" data-id="' + esc(x.id) + '" style="--dc:' + DATA.diffs[x.diff].color + (hideDone && done ? ';display:none' : '') + '">' +
+        '<td class="c-tick"><button class="tick" aria-label="' + esc(t('tick')) + '">✓</button></td>' +
+        '<td class="c-num"><span class="num">' + x.n + '</span></td>' +
+        '<td><span class="dbadge">' + esc(dName(x.diff)) + '<b>+' + pointsOf(x) + '</b></span></td>' +
+        '<td class="desc">' + esc(pick(x.text)) + '</td>' +
+        '<td class="c-prog">' + stepHtml(x) + '</td>' +
+        '<td class="maps">' + tags + '</td></tr>';
+    });
+    tb.innerHTML = html;
+  }
+  // update after a counter change without rebuilding the rows (keeps the input focused)
+  function refresh(x) {
+    var tr = document.querySelector('tr[data-id="' + x.id + '"]');
+    if (tr) {
+      var d = isDone(x); tr.classList.toggle('completed', d);
+      tr.style.display = (hideDone && d) ? 'none' : '';
+      var sg = tr.querySelector('.single'); if (sg) sg.textContent = cnt(x) + ' / ' + x.target;
+      var inp = tr.querySelector('input[type=number]'); if (inp && document.activeElement !== inp) inp.value = cnt(x);
+      if (x.parts) { var st = pstate(x); Array.prototype.forEach.call(tr.querySelectorAll('input[data-part]'), function (cb) { cb.checked = !!st[cb.dataset.part]; cb.parentNode.classList.toggle('on', cb.checked); }); }
+    }
+    renderStats(); renderPanels(); updatePrizes(); buildFilters();
+  }
+  function all() { buildStatic(); buildFilters(); render(); }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-lang],[data-tier],[data-map],[data-diff],[data-hide],[data-theme-set],.tick,.sb');
+    if (el) {
+      if (el.dataset.themeSet) { document.documentElement.setAttribute('data-theme', el.dataset.themeSet); store.set('rf4_nyc_theme', el.dataset.themeSet); syncTheme(); }
+      else if (el.dataset.lang) { lang = el.dataset.lang; store.set(LS_LANG, lang); all(); }
+      else if (el.dataset.tier) { curTier = el.dataset.tier; buildFilters(); render(); }
+      else if (el.dataset.diff) { curDiff = curDiff === el.dataset.diff ? 'all' : el.dataset.diff; buildFilters(); render(); }
+      else if (el.dataset.map) { curMap = el.dataset.map; buildFilters(); render(); }
+      else if (el.dataset.hide) { hideDone = !hideDone; buildFilters(); render(); }
+      else if (el.classList.contains('tick')) { var x = BYID[el.closest('tr').dataset.id]; setCount(x, isDone(x) ? 0 : x.target); var tr = el.closest('tr'); var inp = tr.querySelector('input[type=number]'); if (inp) inp.value = cnt(x); refresh(x); }
+      else if (el.classList.contains('sb')) {
+        var xx = BYID[el.closest('tr').dataset.id], inp2 = el.closest('tr').querySelector('input[type=number]');
+        var cur = Number(inp2.value) || 0; setCount(xx, el.dataset.act === 'inc' ? Math.floor(cur) + 1 : Math.ceil(cur) - 1);
+        inp2.value = cnt(xx); refresh(xx);
+      }
+    }
+    if (!$('ctx').contains(e.target)) closeCtx();
+  });
+  $('start-date').addEventListener('change', function () { var v = this.value; if (utc(v) != null) store.set(LS_START, v); else try { localStorage.removeItem(LS_START); } catch (e) {} renderWindow(); });
+  $('start-clear').addEventListener('click', function () { try { localStorage.removeItem(LS_START); } catch (e) {} renderWindow(); });
+  $('tbody').addEventListener('input', function (e) {
+    var inp = e.target.closest('input'); if (!inp || inp.type !== 'number') return;
+    var x = BYID[inp.dataset.id]; if (!x) return;
+    if (Number(inp.value) > x.target) inp.value = x.target;
+    if (Number(inp.value) < 0) inp.value = 0;
+    setCount(x, inp.value === '' ? 0 : inp.value); refresh(x);
+  });
+  $('tbody').addEventListener('change', function (e) {
+    var inp = e.target.closest('input'); if (!inp) return; var x = BYID[inp.dataset.id]; if (!x) return;
+    if (inp.type === 'checkbox') { setPart(x, Number(inp.dataset.part), inp.checked); refresh(x); } else inp.value = cnt(x);
+  });
+
+  function closeCtx() { $('ctx').classList.remove('show'); ctxId = null; }
+  $('tbody').addEventListener('contextmenu', function (e) {
+    var tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    e.preventDefault(); ctxId = tr.dataset.id; ctxAt = Date.now();
+    var x = BYID[ctxId], d = isDone(x);
+    $('ctx-title').textContent = tierName(x.tier) + ' · #' + x.n;
+    $('ctx-ok').style.display = d ? 'none' : 'flex'; $('ctx-undo').style.display = (d || cnt(x) > 0) ? 'flex' : 'none';
+    $('ctx').style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
+    $('ctx').style.top = Math.min(e.clientY, window.innerHeight - 150) + 'px';
+    $('ctx').classList.add('show');
+  });
+  function ctxSet(full) { var i = ctxId; closeCtx(); if (!i) return; var x = BYID[i]; setCount(x, full ? x.target : 0); var inp = document.querySelector('tr[data-id="' + i + '"] input[type=number]'); if (inp) inp.value = cnt(x); refresh(x); }
+  $('ctx-ok').addEventListener('click', function () { ctxSet(true); });
+  $('ctx-undo').addEventListener('click', function () { ctxSet(false); });
+  $('ctx-reset').addEventListener('click', function () { closeCtx(); if (confirm(t('confirmReset'))) { counts = {}; save(); render(); buildFilters(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCtx(); });
+  document.addEventListener('scroll', function () { if (Date.now() - ctxAt > 300) closeCtx(); }, true);
+
+  function audit() {
+    var out = [], usedMaps = {};
+    TASKS.forEach(function (x) {
+      LANGS.forEach(function (l) { if (!(x.text && x.text[l])) out.push(x.id + ': missing text (' + l + ')'); });
+      (x.parts || []).forEach(function (pp, i) { LANGS.forEach(function (l) { if (!pp[l]) out.push(x.id + ' part ' + (i + 1) + ': missing (' + l + ')'); }); });
+      x.maps.forEach(function (m) { if (m !== '*') { usedMaps[m] = 1; if (!DATA.maps[m]) out.push(x.id + ': unknown map "' + m + '"'); } });
+    });
+    Object.keys(usedMaps).forEach(function (k) { LANGS.forEach(function (l) { if (DATA.maps[k] && !DATA.maps[k][l]) out.push('map ' + k + ': missing name (' + l + ')'); }); });
+    Object.keys(DATA.tiers).forEach(function (tr) {
+      var T = DATA.tiers[tr], ts = TASKS.filter(function (x) { return x.tier === tr; });
+      var p = ts.reduce(function (a, x) { return a + pointsOf(x); }, 0);
+      if (ts.length !== T.count) out.push(tr + ': ' + ts.length + ' tasks, game shows ' + T.count);
+      if (p !== T.total) out.push(tr + ': ' + p + ' points, game shows ' + T.total);
+      T.gifts.forEach(function (g) { g.items.forEach(function (i) { LANGS.forEach(function (l) { if (!i[l]) out.push(tr + ' gift ' + g.at + ': missing (' + l + ') ' + (i.en || '')); }); }); });
+      LANGS.forEach(function (l) { if (T.achievement && !T.achievement[l]) out.push(tr + ' achievement: missing (' + l + ')'); });
+    });
+    DIFFS.forEach(function (d) { LANGS.forEach(function (l) { if (!(DATA.diffs[d].name && DATA.diffs[d].name[l]) && !UI[l][d]) out.push('difficulty ' + d + ': missing (' + l + ')'); }); });
+    return out;
+  }
+  if (params.has('check')) {
+    var issues = audit(), box = $('check'); box.style.display = 'block';
+    box.innerHTML = issues.length ? '<b>' + issues.length + ' issue(s)</b><br>' + issues.slice(0, 80).map(esc).join('<br>') + (issues.length > 80 ? '<br>…' : '')
+      : 'All ' + TASKS.length + ' tasks, maps and rewards have EN / DE / RO text. Points and task counts match the game.';
+  }
+  all();
+
+  (function snow() {
+    var c = $('snow'); if (!c || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var g = c.getContext('2d'), W, H, f = [], N = 90;
+    function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < N; i++) f.push({ x:Math.random()*2000, y:Math.random()*1200, r:Math.random()*2.2+.6, v:Math.random()*.7+.3, d:Math.random()*6 });
+    (function tick() {
+      var cs = getComputedStyle(document.documentElement); g.clearRect(0, 0, W, H); g.fillStyle = cs.getPropertyValue('--snow'); g.strokeStyle = cs.getPropertyValue('--snow-edge'); g.lineWidth = 1; g.globalAlpha = .9; g.beginPath();
+      f.forEach(function (p) {
+        p.y += p.v; p.d += .01; p.x += Math.sin(p.d) * .4;
+        if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; }
+        if (p.x > W + 5) p.x = -5; if (p.x < -5) p.x = W + 5;
+        g.moveTo(p.x + p.r, p.y); g.arc(p.x, p.y, p.r, 0, 6.283);
+      });
+      g.fill(); g.stroke(); requestAnimationFrame(tick);
+    })();
+  })();
+})();
+</script>
+</body>
+</html>
